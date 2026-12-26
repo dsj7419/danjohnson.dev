@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { ArticleEntry } from '@/components/blocks/article-entry'
-import { CurrentlyStrip } from '@/components/blocks/currently-strip'
-import { ProjectCard } from '@/components/blocks/project-card'
+import { CurrentlyPanel } from '@/components/blocks/currently-panel'
+import { ProjectRow } from '@/components/blocks/project-row'
 import { Button } from '@/components/primitives/button'
 import { Container } from '@/components/primitives/container'
 import { Divider } from '@/components/primitives/divider'
@@ -37,7 +37,7 @@ export default function HomePage() {
 
       {/* Hero */}
       <Section className="py-12! md:py-16!">
-        <Container>
+        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
           <Stack gap={6}>
             <Eyebrow>Product Engineer &amp; Systems Architect</Eyebrow>
             <Heading level={1} className="text-5xl">
@@ -62,8 +62,8 @@ export default function HomePage() {
                 See the work &rarr;
               </Link>
             </div>
-            <CurrentlyStrip currently={siteConfig.currently} className="max-w-(--width-reading)" />
           </Stack>
+          <CurrentlyPanel currently={siteConfig.currently} className="max-w-(--width-reading)" />
         </Container>
       </Section>
 
@@ -82,9 +82,10 @@ export default function HomePage() {
                   View all &rarr;
                 </Link>
               </div>
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="border-b border-(--color-border)">
                 {featuredWork.map((entry) => (
-                  <ProjectCard
+                  <ProjectRow
+                    level={3}
                     key={entry.slug}
                     title={entry.frontmatter.title}
                     description={entry.frontmatter.description}
@@ -123,10 +124,10 @@ export default function HomePage() {
 
       {/* How I Build Teaser */}
       <Section background="alt">
-        <Container width="reading">
+        <Container>
           <Stack gap={6}>
             <Heading level={2}>How I Build</Heading>
-            <Text>
+            <Text className="max-w-(--width-reading)">
               Architecture-first thinking. Test-driven development. AI-augmented workflow. Every
               system I build is designed for long-term reliability, not just launch day.
             </Text>
@@ -174,10 +175,10 @@ export default function HomePage() {
 
       {/* CTA */}
       <Section background="alt">
-        <Container width="reading">
-          <Stack gap={6} className="text-center">
+        <Container>
+          <Stack gap={6}>
             <Heading level={2}>Work With Me</Heading>
-            <Text className="mx-auto max-w-lg">
+            <Text className="max-w-(--width-reading)">
               I take on a limited number of serious engineering projects. If you are building
               something that needs strong architecture, thoughtful AI integration, or careful
               technical execution, I would like to hear about it.

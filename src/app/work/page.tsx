@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { OpenSourceEntry } from '@/components/blocks/open-source-entry'
-import { ProjectCard } from '@/components/blocks/project-card'
+import { ProjectRow } from '@/components/blocks/project-row'
 import { Container } from '@/components/primitives/container'
 import { Heading } from '@/components/primitives/heading'
 import { Section } from '@/components/primitives/section'
@@ -34,9 +34,9 @@ export default function WorkPage() {
           </Stack>
 
           {caseStudies.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="border-b border-(--color-border)">
               {caseStudies.map((entry) => (
-                <ProjectCard
+                <ProjectRow
                   key={entry.slug}
                   title={entry.frontmatter.title}
                   description={entry.frontmatter.description}

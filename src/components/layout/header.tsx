@@ -10,7 +10,7 @@ import { ThemeToggle } from './theme-toggle'
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-(--color-border) bg-(--color-bg)/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-(--width-wide) items-center justify-between px-content-x py-4">
+      <div className="mx-auto flex max-w-(--width-content) items-center justify-between px-content-x py-4">
         <Link
           href="/"
           className="font-heading text-lg font-semibold tracking-tight text-(--color-text)"
