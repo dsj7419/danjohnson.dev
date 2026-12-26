@@ -3,6 +3,7 @@ title: 'How I Let an AI Write Code I Will Ship'
 description: 'The right unit of trust for a coding agent is the smallest action you cannot take back. How ForgeGate lets an agent write most of the code while a program checks its scope, two reviewers must cite evidence, and a human reads every diff before anything is committed — and what it still cannot enforce.'
 searchDescription: 'How ForgeGate lets an AI agent write code safely: one scoped ticket, checks run by a program, reviewers who cite evidence, and a human before every commit.'
 date: '2026-10-11'
+updatedAt: '2026-12-26'
 tags:
   - ai-assisted-engineering
   - governance
@@ -20,7 +21,7 @@ related:
 import { Callout } from '@/components/blocks/callout'
 import { RelatedContent } from '@/components/blocks/related-content'
 
-For most of this year I have not let Claude Code commit to any repository I care about.
+I built two systems this year without letting Claude Code commit to either of them.
 
 Not because the output is bad. Most of the time it is good, and some of the time it is better than what I would have written at eleven at night. The problem is that "most of the time" is the wrong unit for a commit. A commit is small and permanent and sits in a history other people will read. A push is more permanent. A merge to main, a force-push, a deleted branch, an opened pull request under my name — each is harder to take back than the last, and none of them cares how accurate the model was on average.
 
@@ -29,6 +30,8 @@ So I built a control system around the agent instead of a better prompt for it. 
 The code is public. It is called [ForgeGate](https://github.com/dsj7419/forge-gate), it has 784 tests, and it has been used to build itself. [Accrulith](/work/accrulith), a Go engine with fifteen signed tags, was built under the same process by hand — one ticket, two blind verifier subagents using these charters, a human at the commit gate — before the orchestrator was mature enough to trust with it. That ordering was deliberate, and I will come back to it.
 
 I hold client work to the same line. An agent may do much of the typing, but every change is scoped to a ticket, reviewed against evidence, and read by me before it is committed. The tickets and review notes are yours if you want them.
+
+This site runs on a lighter rule. Commits here can come from Claude Code sessions, and many in [its public history](https://github.com/dsj7419/danjohnson.dev/commits/main) are marked that way. What they cannot do is reach the main branch without a pull request that passes its checks. A wrong sentence here costs me a correction. A wrong commit in an engine that moves balances costs more than that.
 
 ## The unit of trust
 

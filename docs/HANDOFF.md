@@ -61,7 +61,7 @@ The site is live at **https://danjohnson.dev** (Vercel; the repository is public
 
 **Pages (6):** Home, About, How I Build, Work With Me (form first, "What Happens Next"), Privacy, plus the Work and Writing indexes. Work ends with an Open Source section (`siteConfig.openSource`): Loadline, ForgeGate and this site.
 
-**Conversion and trust:** a primary "Work With Me" button in the header on every page and width, a hero button pair, an end-of-content invitation on every case study and article, a dated "Currently" line (`siteConfig.currently`) on Home, About and Work With Me, and a privacy page linked from the form and footer.
+**Conversion and trust:** a primary "Work With Me" button in the header on every page and width, a hero that leads with the work and links to the contact page second, an end-of-content invitation on every case study and article, a dated record of current work (`siteConfig.currently`), shown as a panel on Home and as one line on About and Work With Me, and a privacy page linked from the form and footer.
 
 **Infrastructure:** per-page canonical and Open Graph metadata; build-time OG images (unknown slugs 404); sitemap, robots, RSS; JSON-LD; Vercel Web Analytics (cookieless; enabled 2026-10-12); `POST /api/contact` with an origin guard, header sanitising and hashed-IP logging (ADR-0008, ADR-0009).
 
