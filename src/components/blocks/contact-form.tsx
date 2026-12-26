@@ -123,8 +123,9 @@ export function ContactForm({ className = '' }: { className?: string }) {
           </svg>
           <p className="text-lg font-semibold text-(--color-text)">Message sent</p>
           <p className="text-sm text-(--color-text-muted)">
-            Thanks{submittedName ? `, ${submittedName}` : ''}. I&apos;ll review your project details
-            and get back to you soon.
+            Thanks{submittedName ? `, ${submittedName}` : ''}. I will reply within two business
+            days. You should also get a confirmation email shortly; reply to it if you want to add
+            anything.
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -146,7 +147,8 @@ export function ContactForm({ className = '' }: { className?: string }) {
       <div className="mb-6">
         <p className="text-lg font-semibold text-(--color-text)">Get in touch</p>
         <p className="mt-1 text-sm text-(--color-text-muted)">
-          Tell me what you are building. The more specific, the better.
+          Tell me what you are building. A few sentences is enough to start, and the more specific,
+          the better.
         </p>
       </div>
 

@@ -43,6 +43,7 @@ export default function WorkPage() {
                   slug={entry.slug}
                   tags={entry.frontmatter.tags}
                   role={entry.frontmatter.role}
+                  client={entry.frontmatter.client}
                 />
               ))}
             </div>

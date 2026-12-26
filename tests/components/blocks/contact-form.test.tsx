@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import { ContactForm } from '@/components/blocks/contact-form'
 
@@ -67,5 +68,23 @@ describe('ContactForm', () => {
   it('forwards className prop', () => {
     const { container } = render(<ContactForm className="mt-8" />)
     expect(container.querySelector('#contact')?.className).toContain('mt-8')
+  })
+
+  it('says what happens next once the message is sent', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(Response.json({ success: true }))),
+    )
+    render(<ContactForm />)
+    await user.type(screen.getByLabelText(/^name/i), 'Ada')
+    await user.type(screen.getByLabelText(/email/i), 'ada@example.com')
+    await user.type(screen.getByLabelText(/tell me about your project/i), 'A booking system.')
+    await user.click(screen.getByRole('button', { name: /send message/i }))
+
+    const status = await screen.findByRole('status')
+    expect(status).toHaveTextContent('Thanks, Ada. I will reply within two business days.')
+    expect(status).toHaveTextContent(/confirmation email/)
+    vi.unstubAllGlobals()
   })
 })

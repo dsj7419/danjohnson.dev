@@ -13,7 +13,7 @@ export const siteConfig = {
   // `updated` makes staleness visible to the owner before it is visible to visitors.
   currently: {
     focus:
-      'Building Loadline, an open-source dashboard for Claude Code sessions, alongside Accrulith, a deterministic game engine in Go, and ForgeGate, a governed ticket process for AI-written code',
+      'Building Loadline, an open-source dashboard for Claude Code sessions, in Go. Before it: Accrulith, a deterministic game engine, and ForgeGate, a governed ticket process for AI-written code',
     status: 'Taking a limited number of new engagements',
     updated: '2026-12-26',
   },

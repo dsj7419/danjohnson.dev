@@ -45,4 +45,11 @@ describe('ProjectCard', () => {
     render(<ProjectCard {...props} />)
     expect(screen.getByText('Lead Engineer')).toBeInTheDocument()
   })
+
+  it('says whether the work was for a client or is my own', () => {
+    const { rerender } = render(<ProjectCard {...props} client="Austin Eischeid" />)
+    expect(screen.getByText('Client work')).toBeInTheDocument()
+    rerender(<ProjectCard {...props} />)
+    expect(screen.getByText('My own project')).toBeInTheDocument()
+  })
 })

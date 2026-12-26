@@ -5,6 +5,7 @@ description: 'An engine for idle games whose real subject is the oldest problem 
 searchTitle: 'Accrulith: Crash-Safe Idempotency in Go'
 searchDescription: 'Case study: a Go engine in which a request that arrives twice takes effect once, even if the server crashes between the commit and the acknowledgement.'
 date: '2026-10-11'
+updatedAt: '2026-12-26'
 tags:
   - deterministic-core
   - server-authoritative
@@ -60,14 +61,11 @@ The proving scope is one reference game, Miner Loop: one resource, one generator
   Accrulith is built with production-grade discipline and is not a finished
   product. It runs as a single process on a loopback-only development listener
   with no authentication — a proving ground, not a service. The README says it
-  plainly:{' '}
-  <strong>
-    not production-ready, not protocol-ready, not multiplayer-ready, not
-    distributed-ready, not auth-ready, not TLS-ready
-  </strong>
-  . Every capability claim below is true within those bounds and backed by a
-  test. I lead with this because a game server that double-awards once has no
-  reputation left to protect.
+  plainly: **not production-ready, not protocol-ready, not multiplayer-ready,
+  not distributed-ready, not auth-ready, not TLS-ready**. Every capability claim
+  below is true within those bounds and backed by a test. I lead with this
+  because a game server that double-awards once has no reputation left to
+  protect.
 </Callout>
 
 ## The Problem
@@ -232,7 +230,7 @@ if collision {
 
 Replay versus conflict is decided by a payload hash the server recomputes from the command it decoded. The client's hash, if it sends one, is ignored rather than validated. Same id and same hash is a retry and gets the stored result. Same id and a different payload is a conflict and gets a typed error, because a client that reuses an id for a different command is either buggy or hostile, and the engine does not guess which.
 
-That rule — same id and same hash is a retry, same id and a different payload is a conflict — is the one [Restorative Craft](/work/restorative-craft)'s loyalty engine already applies to Acuity's duplicate webhooks, where a retried appointment-completed event would otherwise award points twice. There it lives in one handler. Here it is a property of the commit path, which is what an engine is for.
+The first half of that rule — same id and same hash is a retry — is the one [Restorative Craft](/work/restorative-craft)'s loyalty engine already applies to Acuity's duplicate webhooks, where a retried event would otherwise award points twice. There it lives in one handler. Here the whole rule is a property of the commit path, which is what an engine is for.
 
 **Tradeoff accepted:** in a single-process engine the second phase defends a race the first phase cannot yet produce. Its value today is structural, not demonstrated. I built it anyway because the cost is one uniqueness constraint and the alternative is discovering the gap during the first multi-process deployment.
 

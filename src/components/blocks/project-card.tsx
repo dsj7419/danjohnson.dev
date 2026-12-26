@@ -6,6 +6,7 @@ type ProjectCardProps = {
   slug: string
   tags: string[]
   role: string
+  client?: string | undefined
   className?: string
 }
 
@@ -15,6 +16,7 @@ export function ProjectCard({
   slug,
   tags,
   role,
+  client,
   className = '',
 }: ProjectCardProps) {
   return (
@@ -23,7 +25,12 @@ export function ProjectCard({
       style={{ transitionDuration: 'var(--duration-normal)' }}
     >
       <div className="space-y-3">
-        <p className="font-mono text-xs text-(--color-text-muted)">{role}</p>
+        <div className="space-y-1 font-mono text-xs text-(--color-text-muted)">
+          <p className="text-(--color-text)">
+            {client !== undefined ? 'Client work' : 'My own project'}
+          </p>
+          <p>{role}</p>
+        </div>
         <Link
           href={`/work/${slug}`}
           className="block font-heading text-xl font-semibold tracking-tight text-(--color-text) hover:text-accent-500"

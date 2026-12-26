@@ -15,7 +15,7 @@ export function MetricStrip({ items, className = '' }: MetricStripProps) {
     >
       {items.map((item) => (
         <div key={item.label} className="flex flex-col gap-1">
-          <span className="font-mono text-2xl font-semibold text-accent-500">{item.value}</span>
+          <span className="font-mono text-2xl text-accent-500">{item.value}</span>
           <span className="text-sm text-(--color-text-muted)">{item.label}</span>
         </div>
       ))}

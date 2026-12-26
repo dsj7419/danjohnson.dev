@@ -5,6 +5,8 @@ type MetaItem = {
   value: string
   /** When present the value is a date and is rendered as a <time> element. */
   dateTime?: string
+  /** When present the value links to this address, off this site. */
+  href?: string | undefined
 }
 
 type CaseStudyMetaProps = {
@@ -12,6 +14,7 @@ type CaseStudyMetaProps = {
   date: string
   updatedAt?: string | undefined
   client?: string | undefined
+  clientUrl?: string | undefined
   organization?: string | undefined
   duration?: string | undefined
   teamSize?: string | undefined
@@ -23,6 +26,7 @@ export function CaseStudyMeta({
   date,
   updatedAt,
   client,
+  clientUrl,
   organization,
   duration,
   teamSize,
@@ -32,7 +36,7 @@ export function CaseStudyMeta({
 
   const items: MetaItem[] = [
     { label: 'Role', value: role },
-    ...(client !== undefined ? [{ label: 'Client', value: client }] : []),
+    ...(client !== undefined ? [{ label: 'Client', value: client, href: clientUrl }] : []),
     ...(organization !== undefined ? [{ label: 'Organization', value: organization }] : []),
     ...(duration !== undefined ? [{ label: 'Duration', value: duration }] : []),
     ...(teamSize !== undefined ? [{ label: 'Team', value: teamSize }] : []),
@@ -47,7 +51,17 @@ export function CaseStudyMeta({
       {items.map((item) => (
         <div key={item.label} className="flex items-baseline gap-1.5">
           <span className="text-xs text-(--color-text-faint)">{item.label}</span>
-          {item.dateTime !== undefined ? (
+          {item.href !== undefined ? (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-sm text-(--color-text) underline underline-offset-4 transition-colors hover:text-accent-500"
+              style={{ transitionDuration: 'var(--duration-fast)' }}
+            >
+              {item.value}
+            </a>
+          ) : item.dateTime !== undefined ? (
             <time dateTime={item.dateTime} className="font-mono text-sm text-(--color-text-muted)">
               {item.value}
             </time>

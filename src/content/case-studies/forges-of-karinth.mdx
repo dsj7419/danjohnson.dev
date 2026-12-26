@@ -4,6 +4,7 @@ description: 'Architecture and engineering of a browser-based idle RPG where the
 searchTitle: 'Forges of Karinth: Deterministic Idle RPG'
 searchDescription: 'Case study: a browser idle RPG whose simulation is reproducible, tunable and provable across every runtime, with property-based tests on every CI run.'
 date: '2026-04-10'
+updatedAt: '2026-12-26'
 tags:
   - deterministic-simulation
   - systems-architecture
@@ -29,7 +30,7 @@ stack:
   - Vercel
 metrics:
   - label: 'Combat Invariants'
-    value: '7 proven'
+    value: '7 property-tested'
   - label: 'Determinism Proofs'
     value: '40K battles/CI'
   - label: 'Rebalance'
@@ -89,7 +90,7 @@ Five principles emerged from the problem framing.
 
 **FormulaSpec data over hardcoded balance code.** Balance is typed data, not embedded calculations. Rebalancing changes constants in data files, not engine code. The compiler catches shape violations. Evidence harnesses catch outcome regressions.
 
-**Proof-driven verification, not example-only testing.** Property-based tests prove that entire classes of scenarios never violate invariants. Seven combat invariants are proven exhaustively with 2,000-10,000 seeded battles per CI run.
+**Proof-driven verification, not example-only testing.** Property-based tests prove that entire classes of scenarios never violate invariants. Seven combat invariants are each tested against 2,000–10,000 seeded battles per CI run.
 
 ## Architecture
 
@@ -244,7 +245,7 @@ The cross-platform proof is one FNV-1a hash over 10,000 draws from seed 42, pinn
 
 Alternatives: plain JS number with epsilon handling, big.js Decimal everywhere, BigInt. I chose scaled int32 because integers behave the same everywhere and four decimal places of headroom covers every combat multiplier in the design.
 
-The specific failure: `Math.pow(1.4, 3)` in IEEE 754 doubles is `13719.999999999996`, not `13720`. That one-damage difference at a tier threshold changes whether an encounter is beatable at level 10 or level 11. Integer scaling eliminates the entire class:
+The specific failure: `5000 * Math.pow(1.4, 3)` in IEEE 754 doubles is `13719.999999999996`, not `13720`. That one-damage difference at a tier threshold changes whether an encounter is beatable at level 10 or level 11. Integer scaling eliminates the entire class:
 
 ```typescript title="integer-math.ts"
 export const COMBAT_SCALE = 10_000
@@ -301,7 +302,7 @@ The EP21 rebalance evidence: median runs-to-level-5 moved from 221 to 7. Runs-to
 
 The combat stat reconciliation: guild buffs and archetype power became mechanically effective. WAR_BANNER at guild level 2 now contributes +7 damage per turn. At guild level 10, +20 per turn. Previously: zero. The fix was twenty lines of FormulaSpec changes plus a week of evidence work.
 
-The proof I care about is not a throughput headline. I can change the combat formula contract, re-validate against 40,000 property-test battles, recalibrate the content layer against 300 deterministic simulations per scenario, close the change with an ADR amendment and a gate signoff, and ship to production with zero rollback. That is the engineering discipline this system was built to enable.
+The proof I care about is not a throughput headline. I can change the combat formula contract, re-validate against 40,000 property-test battles, recalibrate the content layer against 300 deterministic simulations per scenario, close the change with an ADR amendment and a gate signoff, and ship to the internal alpha with zero rollbacks. That is the engineering discipline this system was built to enable.
 
 The number I do not have: a clean throughput benchmark. The property test suite runs 40,000 battles in a few minutes of CI time, but I have not profiled on a dedicated benchmark and I would rather omit the number than publish one that is not measured cleanly. That is the same discipline that shaped the rest of the engine.
 
