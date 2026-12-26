@@ -404,6 +404,7 @@ src/content/case-studies/austin-eischeid.mdx
 src/content/case-studies/chimera.mdx
 src/content/case-studies/forges-of-karinth.mdx
 src/content/case-studies/restorative-craft.mdx
+src/content/writing/a-dashboard-that-cannot-read-your-work.mdx
 src/content/writing/four-packages-that-cannot-know-the-time.mdx
 src/content/writing/how-i-let-an-ai-write-code-i-will-ship.mdx
 src/content/writing/working-with-designers.mdx

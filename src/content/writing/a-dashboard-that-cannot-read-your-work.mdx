@@ -1,0 +1,220 @@
+---
+title: 'A Dashboard That Is Not Allowed to Read Your Work'
+description: 'Loadline watches every Claude Code session on my computer and is not allowed to show me a single prompt. What keeps that promise is a Go struct and a test that fails when its list of fields changes. This is how it holds, the exception it needed, and the gap that checking it turned up.'
+date: '2026-12-26'
+tags:
+  - privacy
+  - security
+  - go
+  - claude-code
+category: 'security'
+featured: true
+draft: false
+related:
+  - '/writing/four-packages-that-cannot-know-the-time'
+  - '/writing/using-ai-in-real-products'
+  - '/work/accrulith'
+---
+
+import { Callout } from '@/components/blocks/callout'
+import { DiagramWrapper } from '@/components/blocks/diagram-wrapper'
+import { RelatedContent } from '@/components/blocks/related-content'
+
+There is a dashboard on my computer that watches every Claude Code session I run, and it is not allowed to show me a prompt, a response or a line of code from any of them.
+
+It is called [Loadline](https://github.com/dsj7419/loadline). It puts every session in one browser window: which account it uses, which model, how full its context is, what it has cost, and whether it is waiting on me. It is a single Go binary, it listens only on the local machine, and the source is public.
+
+A tool that watches coding sessions sits next to everything in them: client code, a credential pasted in a hurry, the half-formed question nobody would put in an email. "We never store your content" is an easy sentence to put in a README, and mine has a version of it. This is about what makes the sentence true, the one time I had to change it, and a gap that checking this article turned up.
+
+## What a hook is handed
+
+Claude Code can run a program of yours when something happens in a session. Loadline uses these hooks to learn that a turn started, that it ended, or that it stopped to ask permission.
+
+Each time, Claude Code passes the program a JSON object, and the object is generous. Depending on the event it can hold the text of the prompt, a tool's full input, everything the tool returned, the last thing the model said, and the path to the transcript. A tool's output alone can run to megabytes.
+
+Loadline needs almost none of it. "This session is waiting for permission" takes a session ID and the name of an event.
+
+There are two ways to get from the large object to the small one. You can take everything and strip out the sensitive parts, or you can name the parts you keep. The first fails open: when a new version of Claude Code adds a field, the filter passes it along until somebody notices. The second fails closed. A new field disappears until somebody asks for it.
+
+## The boundary is a type
+
+So the privacy boundary in Loadline is not a filter. It is a struct.
+
+```go title="internal/protocol/hook.go (comments and the exception left out)"
+type HookInput struct {
+	SessionID        string `json:"session_id,omitempty"`
+	HookEventName    string `json:"hook_event_name,omitempty"`
+	Source           string `json:"source,omitempty"`
+	Reason           string `json:"reason,omitempty"`
+	NotificationType string `json:"notification_type,omitempty"`
+	ToolName         string `json:"tool_name,omitempty"`
+	AgentID          string `json:"agent_id,omitempty"`
+	AgentType        string `json:"agent_type,omitempty"`
+	PermissionMode   string `json:"permission_mode,omitempty"`
+	Cwd              string `json:"cwd,omitempty"`
+}
+```
+
+Every hook event is decoded into this type inside the hook's own short-lived process, before anything is sent to the server or written to disk. Whatever has no field here is dropped. No step removes the prompt, so no step can be forgotten. The prompt has nowhere to go.
+
+## A test that asks who decided
+
+A type can be edited, and an eleventh field is one line in a pull request about something else. So a test compares the struct with a written list and fails when they differ.
+
+```go title="internal/protocol/hook_test.go (abridged)"
+if !slices.Equal(got, want) {
+	t.Errorf("HookInput carries the keys %v, want exactly %v: "+
+		"changing the allowlist is a privacy decision, "+
+		"so update this test with it", got, want)
+}
+```
+
+The useful part is the message. The test cannot stop anyone from widening the boundary, me included. It makes sure that widening is never a side effect. Whoever does it has to edit a second file that says, in words, what they are deciding.
+
+Other tests come at it from the opposite side. They fill the content fields with a marker string, run the hook, and fail if the marker survives. It is the same idea as [the four packages that are not allowed to know what time it is](/writing/four-packages-that-cannot-know-the-time): a rule you have to remember is a wish, and a rule that fails CI is a property. The struct and the test that locks it were both in the repository on its first day.
+
+## Then I needed an exception
+
+Three days later I filed [an issue](https://github.com/dsj7419/loadline/issues/74) against my own tool.
+
+A session that needed me said "permission prompt", and nothing more. When I answered one permission prompt and another followed straight away, the banner never seemed to clear. It looked stale, though it was right. The dashboard knew I was needed and could not tell me that this was a different question from the one I had just answered.
+
+What tells two prompts apart is what they are about. `Edit …/src/main.go` is plainly not `Bash git …`. But that lives in the tool's input, which also holds the contents of the file and the whole command line. It was exactly what the boundary existed to keep out.
+
+The change landed a month after the issue. The hook now works out a short form of what the prompt is about, inside its own process, and drops the input as it did before. It is on the main branch and not in a release yet; v0.1.1, the current one, keeps the ten fields and nothing more.
+
+| Tool                                  | What its input holds                    | Short form sent with the tool's name            |
+| ------------------------------------- | --------------------------------------- | ----------------------------------------------- |
+| Edit, Write, Read                     | The full path, and any new file content | The file's name and its folder: `…/src/main.go` |
+| Bash, PowerShell                      | The whole command line                  | The program's name: `git …`                     |
+| WebFetch                              | The full address and a prompt           | The host: `example.com`                         |
+| MCP tools, questions, and most others | Anything at all                         | None                                            |
+
+## When in doubt, nothing
+
+Paths and hosts were the easy rows. Commands were not. Every simple rule leaks on some command that somebody will type:
+
+- **Show the first word.** `API_KEY=sk-example-123 curl …` starts with the secret.
+- **Skip the assignments, then show the first word.** In PowerShell, `"hunter2" | ConvertTo-SecureString -AsPlainText -Force` starts with a quoted word, and there a quoted word is a value being passed along, not a program.
+- **Shorten a path to whatever follows its last slash.** `5/hunter2` becomes `hunter2`.
+
+All three are test cases now.
+
+So the rule runs the other way. Past any plain assignments in Bash, the first word has to look, as a whole, like a program's name or a path to one. A variable, an expression, a number, a redirection or a quoted value gives no short form at all, and the row shows the tool's name alone. A missing hint costs me a glance at a terminal. A leaked secret cannot be taken back.
+
+It is still a judgment about shape. Type a bare `hunter2` as a command and it looks like a program, so it would show. The rule covers the places where secrets normally sit — arguments, quoted values, assignments — and it has no way to know that a word in a program's place is not a program.
+
+A fuzz test guards those places. It puts an arbitrary string in each of them and states exactly what the short form must be, so a version of the code that let the string through would not match. In CI it replays a fixed set of seeds; the open-ended search has to be started separately.
+
+## Where the short form may go
+
+Deciding what leaves the hook was half of the exception. The other half was where it may end up.
+
+<DiagramWrapper title="One boundary, one exception" caption="Everything in a hook's input stops at the hook process except the named fields and, for a permission prompt, the short form. The short form lives in the server's memory while the prompt waits. No path carries it to disk.">
+  <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="boundary-title boundary-desc" className="w-full max-w-2xl text-(--color-text)">
+    <title id="boundary-title">What crosses Loadline's privacy boundary</title>
+    <desc id="boundary-desc">Claude Code hands the hook process an input with the prompt, tool input, tool output and transcript path. The hook process sends the named fields and a short form to the server's memory, which the dashboard reads. The spool, used when the server is down, is written without the short form, and neither the history nor the log on disk ever holds it.</desc>
+    <defs>
+      <marker id="boundary-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="currentColor" opacity="0.5" />
+      </marker>
+    </defs>
+
+    <rect x="20" y="50" width="180" height="150" rx="8" fill="rgb(249 115 22 / 0.06)" stroke="rgb(249 115 22 / 0.55)" strokeWidth="1.5" strokeDasharray="5 4" />
+    <text x="110" y="76" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">A hook's input</text>
+    <text x="110" y="102" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">prompt</text>
+    <text x="110" y="122" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">tool input and output</text>
+    <text x="110" y="142" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">transcript path</text>
+    <text x="110" y="162" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">IDs, event, folder</text>
+
+    <rect x="280" y="50" width="190" height="150" rx="8" fill="rgb(16 185 129 / 0.07)" stroke="rgb(16 185 129 / 0.6)" strokeWidth="1.5" />
+    <text x="375" y="76" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">Hook process</text>
+    <text x="375" y="102" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7" fontFamily="ui-monospace, monospace">HookInput</text>
+    <text x="375" y="122" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">keeps ten named fields</text>
+    <text x="375" y="142" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">derives the short form</text>
+    <text x="375" y="162" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">drops everything else</text>
+
+    <rect x="560" y="50" width="180" height="150" rx="8" fill="rgb(59 130 246 / 0.07)" stroke="rgb(59 130 246 / 0.6)" strokeWidth="1.5" />
+    <text x="650" y="76" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">Server memory</text>
+    <text x="650" y="102" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">named fields</text>
+    <text x="650" y="122" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">short form, while</text>
+    <text x="650" y="138" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">the prompt waits</text>
+    <text x="650" y="168" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.7">read by the dashboard</text>
+
+    <rect x="280" y="260" width="190" height="50" rx="8" fill="rgb(107 114 128 / 0.1)" stroke="rgb(107 114 128 / 0.6)" strokeWidth="1.5" />
+    <text x="375" y="282" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">Spool on disk</text>
+    <text x="375" y="299" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65">no short form</text>
+
+    <rect x="560" y="260" width="180" height="50" rx="8" fill="rgb(107 114 128 / 0.1)" stroke="rgb(107 114 128 / 0.6)" strokeWidth="1.5" />
+    <text x="650" y="282" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">History and log on disk</text>
+    <text x="650" y="299" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65">no short form</text>
+
+    <line x1="200" y1="125" x2="278" y2="125" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#boundary-arrow)" />
+    <line x1="470" y1="125" x2="558" y2="125" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#boundary-arrow)" />
+    <line x1="375" y1="200" x2="375" y2="258" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#boundary-arrow)" />
+    <text x="385" y="234" fill="currentColor" fontSize="10" opacity="0.65">if the server is down</text>
+    <line x1="650" y1="200" x2="650" y2="258" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#boundary-arrow)" />
+
+  </svg>
+</DiagramWrapper>
+
+Loadline never writes the short form to disk. The server holds it in memory while the prompt waits. When the server is down, the hook saves the event to a file to deliver later, and that copy is made without the short form, so a delayed prompt shows its tool and nothing more.
+
+The log has a test of its own. It sends a prompt whose short form contains a marker and checks that no log record mentions it. First it checks that the marker reached the server at all, because a test for a leak that never delivered the secret would pass every time and prove nothing.
+
+The server checks what it can. A short form on any event other than a permission request is dropped, and so is one that is too long or contains a character that could hide or reorder what it says. What the server cannot do is tell a program's name from a secret that looks like one. That judgment is made once, in the hook, while the whole command is still there to judge.
+
+## The part that still gets through
+
+Hooks are one way in. The status line is another. It has a struct of its own, and one of the fields on it is the session's name. Names also arrive when Loadline asks Claude Code for its list of sessions.
+
+A name looks harmless. But if you don't give a session one, Claude Code does, and [its documentation](https://code.claude.com/docs/en/sessions) says how: the title is "a short summary of your first prompt." Loadline shows that title on the dashboard and keeps it in its history on disk. The prompt never crosses the boundary. A one-line description of it does, by another door.
+
+Nothing malfunctioned. The struct kept the field it was told to keep, and Loadline's security policy lists session names among the things it holds. What the policy does not say is what a session name can contain. A list of allowed fields settles _which_ fields get in. Somebody still has to ask what each one can be made to say, and the type cannot ask it for you.
+
+As of this writing that is how it works. If it matters to you, start your sessions with `--name`, and Claude Code uses your name in place of its summary.
+
+<Callout variant="warning" title="What else the boundary does not cover">
+  Loadline also knows your project folders, models, costs and account emails,
+  and it keeps a history on your disk. A folder named after an unannounced
+  client says something by itself. So does a file name, for as long as its
+  prompt is waiting.
+</Callout>
+
+Telemetry comes in by a route of its own. Claude Code sends its usage events straight to Loadline's server, so there the boundary sits in the server's decoder, which reads the attributes it names (model, tokens, cost, duration and a few identifiers) and ignores the rest. Loadline's installer never turns on Claude Code's content logging. If you have turned it on yourself, that text reaches the server's memory and goes no further.
+
+And none of this defends against another program running as you. That program can open the transcripts without Loadline's help. The [security policy](https://github.com/dsj7419/loadline/blob/main/SECURITY.md) sets out what is defended and what is not.
+
+## The portable part
+
+Nothing here needs Go, or Claude Code. It applies to anything that sits beside other people's work: a support tool, an analytics pipeline, an error reporter, an integration that receives a whole record to read one field.
+
+Name what you keep, as a type, at the first point the data enters. Make changing that list a decision somebody has to write down. For every field on it, ask what it could be made to say, including by the system that fills it in. When the exception comes — and it will — derive the smallest thing that answers the question, derive it before the data travels, and let every doubtful case come out empty.
+
+The privacy page can then describe what the code already does, instead of promising what people will remember to do. If your product sits next to data it has no business keeping, drawing that line and making it hold is work I like doing, and [Work With Me](/work-with-me) is where to start.
+
+### References
+
+- Loadline, [source and README](https://github.com/dsj7419/loadline). The struct is in `internal/protocol/hook.go` and the short form in `internal/protocol/target.go`.
+- Claude Code documentation: the [hooks reference](https://code.claude.com/docs/en/hooks), for what each event passes to a hook, and [sessions](https://code.claude.com/docs/en/sessions), for how an unnamed session gets its title.
+
+<RelatedContent
+  items={[
+    {
+      path: '/writing/four-packages-that-cannot-know-the-time',
+      title: 'Four Packages That Are Not Allowed to Know What Time It Is',
+      type: 'article',
+    },
+    {
+      path: '/writing/using-ai-in-real-products',
+      title: 'Using AI in Real Products, Not Just Demos',
+      type: 'article',
+    },
+    {
+      path: '/work/accrulith',
+      title:
+        'Accrulith — An Engine That Acknowledges Nothing It Has Not Committed',
+      type: 'case-study',
+    },
+  ]}
+/>
