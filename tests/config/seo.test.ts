@@ -11,4 +11,13 @@ describe('defaultMetadata', () => {
     expect(defaultMetadata.openGraph?.siteName).toBe('Dan Johnson')
     expect(defaultMetadata.openGraph?.locale).toBe('en_US')
   })
+
+  it('lets search engines show a large image and as much text as they like', () => {
+    expect(defaultMetadata.robots).toMatchObject({
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    })
+  })
 })

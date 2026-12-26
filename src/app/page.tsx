@@ -14,7 +14,7 @@ import { Stack } from '@/components/primitives/stack'
 import { Text } from '@/components/primitives/text'
 import { siteConfig } from '@/config/site'
 import { getAllArticles, getAllCaseStudies } from '@/lib/content'
-import { websiteJsonLd } from '@/lib/structured-data'
+import { personJsonLd, websiteJsonLd } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -32,7 +32,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd(), personJsonLd()]) }}
       />
 
       {/* Hero */}

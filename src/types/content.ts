@@ -1,9 +1,17 @@
 import { z } from 'zod'
 
+// Optional plain-language versions for search results, used when the on-page title or description is
+// longer than a result can show or does not use the words people search for.
+const searchFields = {
+  searchTitle: z.string().min(1).optional(),
+  searchDescription: z.string().min(1).optional(),
+}
+
 export const caseStudyFrontmatterSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().optional(),
   description: z.string().min(1),
+  ...searchFields,
   date: z.iso.date(),
   updatedAt: z.iso.date().optional(),
   tags: z.array(z.string()).min(1),
@@ -33,6 +41,7 @@ export type CaseStudyFrontmatter = z.infer<typeof caseStudyFrontmatterSchema>
 export const articleFrontmatterSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
+  ...searchFields,
   date: z.iso.date(),
   updatedAt: z.iso.date().optional(),
   tags: z.array(z.string()).min(1),

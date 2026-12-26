@@ -42,6 +42,9 @@ export function buildPageMetadata({ title, description, path }: PageMetadataInpu
 type ContentMetadataInput = {
   title: string
   description: string
+  /** Shown in search results in place of the title and description; sharing keeps the originals. */
+  searchTitle?: string | undefined
+  searchDescription?: string | undefined
   path: string
   type?: 'article' | 'website' | undefined
   publishedTime?: string | undefined
@@ -53,6 +56,8 @@ type ContentMetadataInput = {
 export function buildContentMetadata({
   title,
   description,
+  searchTitle,
+  searchDescription,
   path,
   type = 'article',
   publishedTime,
@@ -61,8 +66,8 @@ export function buildContentMetadata({
   tags,
 }: ContentMetadataInput): Metadata {
   return {
-    title,
-    description,
+    title: searchTitle ?? title,
+    description: searchDescription ?? description,
     keywords: tags,
     alternates: {
       canonical: path,
