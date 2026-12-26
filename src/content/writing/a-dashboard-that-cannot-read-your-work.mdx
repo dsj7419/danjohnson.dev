@@ -176,11 +176,15 @@ Nothing had malfunctioned. The struct kept the field it was told to keep, and Lo
 
 Checking this article is what got the question asked, and the answer [changed the program](https://github.com/dsj7419/loadline/pull/216) the same day. Loadline now holds a session's name in memory and never writes it to disk, as it already did with the short form. The name still appears on the dashboard and, if you turn them on, in desktop notifications. The change covers every name, because Loadline is not told which ones you typed and which ones Claude Code wrote.
 
-That left the names already sitting in people's histories. The first version of the change dropped the column that held them, and its tests passed. A check with two hundred sessions, some renamed and some cleaned up, then found old names still lying in the file.
+That left the names already sitting in people's histories. The first version of the change dropped the column that held them, and its test passed. That test had one session in it, whose name had never changed.
 
-SQLite does not normally erase what you delete. It marks the space as free, and the old text stays until something else needs the room. With a single session in the file, dropping the column happens to wipe the name, so a small test sees nothing wrong. With two hundred, most of the old names survive it. So the upgrade also rebuilds the whole file and empties the log that SQLite keeps beside it. If that cannot finish, on a full disk for example, Loadline says so in its own log and tries again at the next start.
+Then came a better question: what does a real history look like by the time somebody upgrades? Not like that. Its rows are rewritten all day, and old ones are cleaned up. So the check was run on two hundred sessions, once with all of them renamed and once with all of them cleaned up. Both times, old names were still lying in the file.
 
-The test for this has the same shape as the one for the log. It writes a history the way the old version did, with a marker as the session's name, and first proves that the marker is in the file. Then it upgrades, and searches every byte of the database and the files beside it.
+SQLite does not normally erase what you delete. It marks the space as free, and the old text stays until something else needs the room. With a single session in the file, dropping the column happens to wipe the name. With two hundred, many of the old names survive it.
+
+The first version had even turned on `secure_delete`, SQLite's setting for overwriting what it deletes. It made no difference. The setting covers what is deleted while it is on, and the names left behind had been replaced or deleted long before, by a version that never turned it on. So the upgrade also rebuilds the whole file and empties the log that SQLite keeps beside it. If that cannot finish, on a full disk for example, Loadline says so in its own log and tries again at the next start.
+
+The test for this has the same shape as the one for the log. It writes a history the way the old version did, with a marker as the session's name, and first proves that the marker is in the file. Then it upgrades, and searches every byte of the database and the files beside it. It now does that for four histories: one session left alone, many renamed, many cleaned up, and one deleted among others. Proving that something was there before and is gone after makes a good test, but it only answers for the file you thought of.
 
 <Callout variant="note" title="Where this stands on December 26, 2026">
   The change is on Loadline's main branch and not in a release yet. v0.1.1, the
@@ -204,7 +208,7 @@ Nothing here needs Go, or Claude Code. It applies to anything that sits beside o
 
 Name what you keep, as a type, at the first point the data enters. Make changing that list a decision somebody has to write down. For every field on it, ask what it could be made to say, including by the system that fills it in. When the exception comes — and it will — derive the smallest thing that answers the question, derive it before the data travels, and let every doubtful case come out empty.
 
-And when you find you have kept something you should not have, deleting it is only half of the fix. Go and look for it in the bytes.
+And when you find you have kept something you should not have, deleting it is only half of the fix. Go and look for it in the bytes, in a file as old and untidy as the ones your users have.
 
 The privacy page can then describe what the code already does, instead of promising what people will remember to do. If your product sits next to data it has no business keeping, drawing that line and making it hold is work I like doing, and [Work With Me](/work-with-me) is where to start.
 
