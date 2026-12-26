@@ -59,7 +59,7 @@ const nextConfig: NextConfig = {
 //   - rehype-pretty-code: Shiki-based dual-theme syntax highlighting
 //   - rehype-slug: heading id generation for TOC
 // remark-frontmatter is parser plumbing, not a content transformation — it
-// tells the MDX parser to strip YAML frontmatter so gray-matter can own it
+// tells the MDX parser to strip YAML frontmatter so src/lib/frontmatter.ts can own it
 // and MDX does not render it as prose.
 const withMDX = createMDX({
   options: {
