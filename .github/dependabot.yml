@@ -23,6 +23,9 @@ updates:
       # eslint-plugin-react, -import and -jsx-a11y (via eslint-config-next) cap ESLint at 9.
       - dependency-name: eslint
         update-types: ['version-update:semver-major']
+      # Node types follow the Node major in .nvmrc, not the newest release.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types:
