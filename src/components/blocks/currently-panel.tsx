@@ -29,8 +29,7 @@ export function CurrentlyPanel({ currently, className = '' }: CurrentlyPanelProp
           {formatPublishDate(updated)}
         </time>
       </div>
-      <p className="pt-2 pb-4 text-(--color-text)">{status}.</p>
-      <ul>
+      <ul className="pt-3">
         {projects.map((project) => (
           <li key={project.name} className="relative border-t border-(--color-border) py-3">
             <div className="flex items-baseline justify-between gap-4">
@@ -49,6 +48,7 @@ export function CurrentlyPanel({ currently, className = '' }: CurrentlyPanelProp
           </li>
         ))}
       </ul>
+      <p className="border-t border-(--color-border) pt-3">{status}.</p>
     </aside>
   )
 }

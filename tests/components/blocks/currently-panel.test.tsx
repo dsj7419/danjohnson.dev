@@ -32,13 +32,18 @@ const currently = {
 }
 
 describe('CurrentlyPanel', () => {
-  it('is a labelled region that opens with availability and its date', () => {
+  it('is a labelled region that says when it was updated', () => {
     render(<CurrentlyPanel currently={currently} />)
     const panel = screen.getByRole('complementary', { name: 'Currently' })
-    expect(
-      within(panel).getByText('Taking a limited number of new engagements.'),
-    ).toBeInTheDocument()
     expect(within(panel).getByText('December 26, 2026')).toHaveAttribute('dateTime', '2026-12-26')
+  })
+
+  it('puts the work first and availability after it', () => {
+    render(<CurrentlyPanel currently={currently} />)
+    const status = screen.getByText('Taking a limited number of new engagements.')
+    expect(screen.getByRole('list').compareDocumentPosition(status)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
   })
 
   it('links each project and says which one is in progress', () => {

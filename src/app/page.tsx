@@ -53,13 +53,13 @@ export default function HomePage() {
               design the system, and build it so you can run it without me.
             </Text>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href="/work-with-me#contact">Work with me</Button>
+              <Button href="/work">See the work</Button>
               <Link
-                href="/work"
+                href="/work-with-me"
                 className="text-sm font-medium text-(--color-text) underline underline-offset-4 transition-colors hover:text-accent-500"
                 style={{ transitionDuration: 'var(--duration-fast)' }}
               >
-                See the work &rarr;
+                Work with me &rarr;
               </Link>
             </div>
           </Stack>

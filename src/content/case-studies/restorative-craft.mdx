@@ -258,7 +258,7 @@ What exists today is more than a website. It is the system that runs the parts o
 
 **What is live today.** Content, structured navigation, blog and testimonials, FAQ, contact form. The full booking flow with real availability and Stripe payments through Acuity. Email confirmations and reminders through Mailgun. Webhook sync from Acuity and Mailgun into Neon Postgres. The loyalty engine — points accumulation, three tiers, discount redemption — backed by the deduplication-safe synced-appointments table. The passwordless client portal. The bcrypt-protected admin dashboard. Test coverage across the business logic, CI on every push, environment-variable hygiene, secured webhooks. Lighthouse 100 on accessibility and SEO across every page. Cumulative Layout Shift of zero.
 
-**What is in handoff.** The Neon database transfer to Adrian's own account, queued to happen after his first quiet week so the loyalty engine doesn't lose any in-flight state.
+**How handoff works.** The Neon database moves to Adrian's own account, timed for a quiet week so the loyalty engine doesn't lose any in-flight state.
 
 **What is deferred.** The advanced loyalty features — referral bonuses, birthday rewards, free add-ons, multi-redemption flows — are intentionally not shipped yet. Each one has its own edge cases and its own threat model, and shipping them on top of a stable foundation is cheaper than shipping a partially broken loyalty engine and patching it under load.
 
