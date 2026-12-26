@@ -160,7 +160,7 @@ Do not add plugins without strong justification.
 - Zod validation at trust boundaries (front matter, contact form).
 - `'unsafe-inline'` stays while pages are statically generated; see ADR-0010.
 - No secrets in code. `.env.local` for development, Vercel env vars for production.
-- CI blocks on `pnpm audit --prod --audit-level=high`; the full audit runs as an advisory step. Dependabot opens grouped weekly PRs. The production audit is clean; the only residue is `braces` (dev-only, no upstream fix). New installs wait three days after release (`pnpm-workspace.yaml`).
+- CI blocks on `pnpm audit --prod --audit-level=high`; the full audit runs as an advisory step. Dependabot opens grouped weekly PRs; minor and patch npm updates merge on their own once CI passes, majors and Actions updates need a person. The production audit is clean; the only residue is `braces` (dev-only, no upstream fix). New installs wait three days after release (`pnpm-workspace.yaml`).
 
 ---
 

@@ -39,7 +39,7 @@ pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm b
 
 - **Lint** is type-aware (`typescript-eslint` strict-type-checked) with accessibility rules at error and zero warnings allowed.
 - **Tests** cover the content loader against the real corpus, the contact route end to end, and WCAG AA contrast for every colour-token pair in both themes. Coverage thresholds are enforced.
-- **Dependencies** are audited in CI (high advisories in production dependencies fail the build), updated weekly by Dependabot, and installed only after a three-day release-age cool-off.
+- **Dependencies** are audited in CI (high advisories in production dependencies fail the build), updated weekly by Dependabot (minor and patch updates merge once CI passes), and installed only after a three-day release-age cool-off.
 
 ## Layout
 
