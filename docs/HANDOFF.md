@@ -33,9 +33,9 @@ He uses AI tools (including you) extensively in his workflow as a force multipli
 
 ## The Project
 
-**Repo:** `https://github.com/dsj7419/danjohnson.dev` (private)
-**Production:** `https://danjohnson-dev.vercel.app/` (will eventually be `danjohnson.dev`)
-**Local path:** `F:\Projects\DanJohnsonSite`
+**Repo:** `https://github.com/dsj7419/danjohnson.dev` (public)
+**Production:** `https://danjohnson.dev`
+**Local path:** `D:\Projects\DanJohnsonSite`
 
 danjohnson.dev is a **technical authority platform** — not a portfolio, not a blog, not a resume site. It is the digital expression of Dan's professional practice, designed to:
 
@@ -85,20 +85,20 @@ Engineering work after that is P1 in `FORENSICS_REPORT.md` §5: the art directio
 
 These are confirmed and not up for re-evaluation unless there's a compelling reason:
 
-| Layer               | Choice                                           | Version |
-| ------------------- | ------------------------------------------------ | ------- |
-| Framework           | Next.js (App Router), React 19                   | 16.4.0  |
-| Language            | TypeScript strict mode (all flags)               | 6.0.3   |
-| Styling             | Tailwind CSS v4 (CSS-first `@theme` config)      | 4.3.3   |
-| Content             | MDX-in-repo via `@next/mdx`, `yaml`, Zod 4       | —       |
-| Syntax highlighting | rehype-pretty-code + Shiki (dual theme)          | 0.14.5  |
-| Testing             | Vitest + React Testing Library + happy-dom       | 4.1.11  |
-| Linting             | ESLint (typescript-eslint strict, jsx-a11y)      | 9.39.5  |
-| Git hooks           | Husky + lint-staged + commitlint                 | —       |
-| CI                  | GitHub Actions; required check on `main`         | —       |
-| Hosting             | Vercel (deploys on merge to main)                | —       |
-| Package manager     | pnpm (Corepack)                                  | 10.34.6 |
-| Fonts               | Self-hosted variable WOFF2 via `next/font/local` | —       |
+| Layer               | Choice                                           | Version  |
+| ------------------- | ------------------------------------------------ | -------- |
+| Framework           | Next.js (App Router), React 19                   | 16.5.3   |
+| Language            | TypeScript strict mode (all flags)               | 6.0.3    |
+| Styling             | Tailwind CSS v4 (CSS-first `@theme` config)      | 4.3.5    |
+| Content             | MDX-in-repo via `@next/mdx`, `yaml`, Zod 4       | —        |
+| Syntax highlighting | rehype-pretty-code + Shiki (dual theme)          | 0.14.6   |
+| Testing             | Vitest + React Testing Library + happy-dom       | 5.1.2    |
+| Linting             | ESLint (typescript-eslint strict, jsx-a11y)      | 9.39.5   |
+| Git hooks           | Husky + lint-staged + commitlint                 | —        |
+| CI                  | GitHub Actions; required check on `main`         | —        |
+| Hosting             | Vercel (deploys on merge to main)                | —        |
+| Package manager     | pnpm (Corepack)                                  | 10.34.10 |
+| Fonts               | Self-hosted variable WOFF2 via `next/font/local` | —        |
 
 ### Plugin Stack (4 Plugins)
 
@@ -452,7 +452,7 @@ When you have:
 3. Internalized the engineering standards, the explicit exclusions, and the workflow patterns
 4. Understood the difference between this project and a typical "build me a website" engagement
 5. Studied the writing voice in the existing case studies and articles
-6. Looked at the current state of the production site at `https://danjohnson-dev.vercel.app/`
+6. Looked at the current state of the production site at `https://danjohnson.dev`
 
 ...then send Dan a single message that includes:
 

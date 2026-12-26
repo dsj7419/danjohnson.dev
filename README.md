@@ -14,7 +14,7 @@ The site is small on purpose. Its job is to show how the work is done, so the co
 | Content   | MDX in the repository, YAML front matter validated with Zod 4                    |
 | Code      | rehype-pretty-code with Shiki, dual theme                                        |
 | Contact   | One Route Handler, Resend for delivery (ADR-0008)                                |
-| Testing   | Vitest 4, React Testing Library, happy-dom                                       |
+| Testing   | Vitest 5, React Testing Library, happy-dom                                       |
 | Hosting   | Vercel, with cookieless Vercel Web Analytics                                     |
 
 ## Develop
