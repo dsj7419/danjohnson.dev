@@ -1,5 +1,6 @@
-# Weekly, grouped dependency updates. Security advisories still open their own PRs
-# immediately. Pair with the CI audit gate (pnpm audit --prod --audit-level=high).
+# Weekly, grouped dependency updates. Security updates open as soon as an advisory is published.
+# Minor and patch npm updates merge by themselves once CI passes, including its audit gate
+# (.github/workflows/dependabot-auto-merge.yml).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -28,6 +29,15 @@ updates:
         update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
+        update-types:
+          - minor
+          - patch
+      # One pull request instead of one per package: main requires an up-to-date branch, so each
+      # merge would leave the others behind until Dependabot's next run.
+      security-minor-and-patch:
+        applies-to: security-updates
+        patterns:
+          - '*'
         update-types:
           - minor
           - patch

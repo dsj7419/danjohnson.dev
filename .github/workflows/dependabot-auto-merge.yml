@@ -1,0 +1,38 @@
+name: Dependabot auto-merge
+
+# Asks GitHub to merge Dependabot's minor and patch npm updates once the ruleset on main is
+# satisfied, so nothing merges unless Quality Checks passes. Majors wait for a person, and so do
+# GitHub Actions updates, which change the workflows themselves. See ADR-0012.
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    name: Merge when green
+    runs-on: ubuntu-latest
+    if: >-
+      github.repository == 'dsj7419/danjohnson.dev' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read what the update changes
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # update-type is the highest change in the pull request, so one major holds back a group.
+      - name: Merge once the required checks pass
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        run: gh pr merge --auto --rebase "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
