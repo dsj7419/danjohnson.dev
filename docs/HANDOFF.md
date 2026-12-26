@@ -356,7 +356,7 @@ src/components/blocks/table-of-contents.tsx
 src/components/blocks/case-study-meta.tsx
 src/components/blocks/case-study-nav.tsx
 src/components/blocks/stack-list.tsx
-src/components/blocks/project-card.tsx
+src/components/blocks/project-row.tsx
 src/components/blocks/article-entry.tsx
 src/components/blocks/open-source-entry.tsx
 src/components/blocks/contact-cta.tsx

@@ -9,11 +9,32 @@ export const siteConfig = {
     github: 'https://github.com/dsj7419',
     source: 'https://github.com/dsj7419/danjohnson.dev',
   },
-  // One line of current state, rendered on the homepage and About. Edit when things change;
+  // Current state, shown as a panel on the homepage and as one line elsewhere. Edit when things change;
   // `updated` makes staleness visible to the owner before it is visible to visitors.
   currently: {
-    focus:
-      'Building Loadline, an open-source dashboard for Claude Code sessions, in Go. Before it: Accrulith, a deterministic game engine, and ForgeGate, a governed ticket process for AI-written code',
+    projects: [
+      {
+        name: 'Loadline',
+        active: true,
+        summary: 'an open-source dashboard for Claude Code sessions',
+        language: 'Go',
+        href: '/writing/a-dashboard-that-cannot-read-your-work',
+      },
+      {
+        name: 'Accrulith',
+        active: false,
+        summary: 'a deterministic game engine',
+        language: 'Go',
+        href: '/work/accrulith',
+      },
+      {
+        name: 'ForgeGate',
+        active: false,
+        summary: 'a governed ticket process for AI-written code',
+        language: 'TypeScript',
+        href: '/writing/how-i-let-an-ai-write-code-i-will-ship',
+      },
+    ],
     status: 'Taking a limited number of new engagements',
     updated: '2026-12-26',
   },

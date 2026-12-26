@@ -1,13 +1,5 @@
+import { benchSentence, type Currently } from '@/lib/currently'
 import { formatPublishDate } from '@/lib/dates'
-
-export type Currently = {
-  /** What is on the bench right now. */
-  focus: string
-  /** Availability, in plain words. */
-  status: string
-  /** YYYY-MM-DD; shown so staleness is visible to the owner before it is visible to visitors. */
-  updated: string
-}
 
 type CurrentlyStripProps = {
   currently: Currently
@@ -15,7 +7,7 @@ type CurrentlyStripProps = {
 }
 
 export function CurrentlyStrip({ currently, className = '' }: CurrentlyStripProps) {
-  const { focus, status, updated } = currently
+  const { projects, status, updated } = currently
 
   return (
     <aside
@@ -27,7 +19,7 @@ export function CurrentlyStrip({ currently, className = '' }: CurrentlyStripProp
         Currently
       </span>
       <span>
-        {status}. {focus}.
+        {status}. {benchSentence(projects)}
       </span>
       <span className="text-xs text-(--color-text-faint)">
         Updated <time dateTime={updated}>{formatPublishDate(updated)}</time>

@@ -5,6 +5,7 @@ import type { ComponentType } from 'react'
 import { CaseStudyMeta } from '@/components/blocks/case-study-meta'
 import { CaseStudyNav } from '@/components/blocks/case-study-nav'
 import { ContactCta } from '@/components/blocks/contact-cta'
+import { MarginContents } from '@/components/blocks/margin-contents'
 import { MetricStrip } from '@/components/blocks/metric-strip'
 import { StackList } from '@/components/blocks/stack-list'
 import { Container } from '@/components/primitives/container'
@@ -115,25 +116,27 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </span>
               ))}
             </div>
+
+            {frontmatter.metrics && frontmatter.metrics.length > 0 && (
+              <MetricStrip items={frontmatter.metrics} />
+            )}
           </Stack>
         </Container>
       </Section>
 
-      {frontmatter.metrics && frontmatter.metrics.length > 0 && (
-        <Section>
-          <Container>
-            <MetricStrip items={frontmatter.metrics} />
-          </Container>
-        </Section>
-      )}
-
       <Section>
         <Container width="reading">
-          <Stack gap={6}>
-            <Text variant="small">{entry.readingTime} min read</Text>
-            <Content />
-            <ContactCta className="mt-6" />
-          </Stack>
+          <div className="relative">
+            <MarginContents
+              entries={entry.toc.filter((heading) => heading.depth === 2)}
+              className="hidden xl:block"
+            />
+            <Stack gap={6}>
+              <Text variant="small">{entry.readingTime} min read</Text>
+              <Content />
+              <ContactCta className="mt-6" />
+            </Stack>
+          </div>
         </Container>
       </Section>
 

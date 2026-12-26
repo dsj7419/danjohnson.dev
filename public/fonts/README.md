@@ -42,3 +42,12 @@ pyftsubset UPSTREAM.woff2 --unicodes-file=unicodes.txt --flavor=woff2 \
 Add `--obfuscate-names` for the two Source Serif files: their licence reserves the name "Source"
 for unmodified versions. `tests/content/font-coverage.test.ts` fails when a page uses a character
 that is not in the list. `jetbrains-mono-var.woff2` is a single regular weight, not a variable font.
+
+## Share images
+
+`src/assets/fonts/og-serif.ttf` and `og-sans.ttf` are single weights of Source Serif 4 (600, display
+size) and Inter (400), with the characters in `unicodes.txt`. Only the link-preview images use them,
+at build time (`src/lib/share-image.tsx`); visitors never download them. They are TrueType because
+the image renderer reads neither variable fonts nor WOFF2, and have no kerning because it draws
+kerned letters without measuring them, which leaves gaps between words. The letters in `src/app/icon.svg` are
+outlines of the same serif, so the favicon needs no font.

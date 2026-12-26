@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import type { ComponentType } from 'react'
 
 import { ContactCta } from '@/components/blocks/contact-cta'
-import { TableOfContents } from '@/components/blocks/table-of-contents'
+import { MarginContents } from '@/components/blocks/margin-contents'
 import { Container } from '@/components/primitives/container'
 import { Divider } from '@/components/primitives/divider'
 import { Eyebrow } from '@/components/primitives/eyebrow'
@@ -82,7 +82,7 @@ export default async function ArticlePage({ params }: PageProps) {
           ]),
         }}
       />
-      <Section>
+      <Section className="pb-0!">
         <Container width="reading">
           <Stack gap={4}>
             <Eyebrow>{entry.frontmatter.category.replace(/-/g, ' ')}</Eyebrow>
@@ -102,13 +102,15 @@ export default async function ArticlePage({ params }: PageProps) {
         </Container>
       </Section>
 
-      <Section>
+      <Section className="pt-10!">
         <Container width="reading">
-          <Stack gap={8}>
-            {entry.toc.length > 0 && <TableOfContents entries={entry.toc} />}
-            <Content />
-            <ContactCta className="mt-6" />
-          </Stack>
+          <div className="relative">
+            <MarginContents entries={entry.toc} className="mb-8" />
+            <Stack gap={8}>
+              <Content />
+              <ContactCta className="mt-6" />
+            </Stack>
+          </div>
         </Container>
       </Section>
 

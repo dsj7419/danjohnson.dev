@@ -3,7 +3,15 @@ import { render, screen } from '@testing-library/react'
 import { CurrentlyStrip } from '@/components/blocks/currently-strip'
 
 const currently = {
-  focus: 'Accrulith, a deterministic game engine in Go',
+  projects: [
+    {
+      name: 'Accrulith',
+      active: true,
+      summary: 'a deterministic game engine in Go',
+      language: 'Go',
+      href: '/work/accrulith',
+    },
+  ],
   status: 'Taking a limited number of new engagements',
   updated: '2026-10-12',
 }
@@ -30,7 +38,7 @@ describe('CurrentlyStrip', () => {
   it('leads with availability, which is what a visitor needs first', () => {
     render(<CurrentlyStrip currently={currently} />)
     expect(screen.getByRole('note')).toHaveTextContent(
-      /Taking a limited number of new engagements\. Accrulith/,
+      /Taking a limited number of new engagements\. Building Accrulith/,
     )
   })
 })
