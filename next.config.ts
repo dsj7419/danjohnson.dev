@@ -40,6 +40,10 @@ function buildCSP(): string {
 const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
 
+  // `next dev` would otherwise write an AGENTS.md into the repository on every run.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+
   turbopack: {
     resolveExtensions: ['.mdx', '.md', '.tsx', '.ts', '.jsx', '.js', '.json'],
   },
