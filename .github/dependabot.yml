@@ -14,6 +14,15 @@ updates:
     cooldown:
       default-days: 3
     versioning-strategy: increase
+    # Majors the lint stack cannot run on yet. Left open, they fill the five-PR limit and hide
+    # updates that can land. Remove an entry when its blocker clears; security updates still open.
+    ignore:
+      # typescript-eslint and eslint-config-next cap TypeScript below 6.1.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # eslint-plugin-react, -import and -jsx-a11y (via eslint-config-next) cap ESLint at 9.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types:
