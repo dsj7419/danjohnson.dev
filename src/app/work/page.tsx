@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 
+import { OpenSourceEntry } from '@/components/blocks/open-source-entry'
 import { ProjectCard } from '@/components/blocks/project-card'
 import { Container } from '@/components/primitives/container'
 import { Heading } from '@/components/primitives/heading'
 import { Section } from '@/components/primitives/section'
 import { Stack } from '@/components/primitives/stack'
 import { Text } from '@/components/primitives/text'
+import { siteConfig } from '@/config/site'
 import { getAllCaseStudies } from '@/lib/content'
 import { buildPageMetadata } from '@/lib/metadata'
 
@@ -47,6 +49,21 @@ export default function WorkPage() {
           ) : (
             <Text variant="small">Case studies coming soon.</Text>
           )}
+
+          <Stack gap={6} className="pt-6">
+            <Stack gap={3}>
+              <Heading level={2}>Open Source</Heading>
+              <Text className="max-w-(--width-reading)">
+                Most of the code behind the work above is private. This code you can read, tests and
+                history included.
+              </Text>
+            </Stack>
+            <div className="grid gap-8 md:grid-cols-3">
+              {siteConfig.openSource.map((project) => (
+                <OpenSourceEntry key={project.name} {...project} />
+              ))}
+            </div>
+          </Stack>
         </Stack>
       </Container>
     </Section>

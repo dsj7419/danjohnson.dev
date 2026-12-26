@@ -35,6 +35,8 @@ Security lives in the foundation or it does not live at all. Input validation, r
 
 On the Austin platform, that meant a scoped `Content-Security-Policy`, HSTS preload, `Permissions-Policy`, a `frame-ancestors` directive tuned for the Sanity Studio embed, and a SecurityHeaders.com Grade A result verified in the production audit. This site uses the same posture. It is not hard to do — it just has to be decided early, while the architecture is still moving.
 
+The same principle covers what a system is allowed to know. [Loadline](https://github.com/dsj7419/loadline), my open-source dashboard for Claude Code sessions, is handed far more than it needs, so the fields it may keep are named in a type, and a test fails when that list changes. Widening it is a decision somebody has to write down, never a side effect. [The full story](/writing/a-dashboard-that-cannot-read-your-work) includes what that rule missed.
+
 ## Performance as a Feature
 
 Performance is not an audit you run before launch. It is a property of the architecture.

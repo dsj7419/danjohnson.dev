@@ -57,9 +57,9 @@ The site is live at **https://danjohnson.dev** (Vercel; the repository is public
 
 **Case studies (5):** Accrulith (`/work/accrulith`, featured), Restorative Craft, Austin Eischeid (both featured), Project Chimera, Forges of Karinth.
 
-**Articles (4):** Four Packages That Are Not Allowed to Know What Time It Is; How I Let an AI Write Code I Will Ship; Using AI in Real Products, Not Just Demos; Working With Designers.
+**Articles (5):** A Dashboard That Is Not Allowed to Read Your Work (2026-12-26); Four Packages That Are Not Allowed to Know What Time It Is; How I Let an AI Write Code I Will Ship; Using AI in Real Products, Not Just Demos; Working With Designers.
 
-**Pages (6):** Home, About, How I Build, Work With Me (form first, "What Happens Next"), Privacy, plus the Work and Writing indexes.
+**Pages (6):** Home, About, How I Build, Work With Me (form first, "What Happens Next"), Privacy, plus the Work and Writing indexes. Work ends with an Open Source section (`siteConfig.openSource`): Loadline, ForgeGate and this site.
 
 **Conversion and trust:** a primary "Work With Me" button in the header on every page and width, a hero button pair, an end-of-content invitation on every case study and article, a dated "Currently" line (`siteConfig.currently`) on Home, About and Work With Me, and a privacy page linked from the form and footer.
 
@@ -358,6 +358,7 @@ src/components/blocks/case-study-nav.tsx
 src/components/blocks/stack-list.tsx
 src/components/blocks/project-card.tsx
 src/components/blocks/article-entry.tsx
+src/components/blocks/open-source-entry.tsx
 src/components/blocks/contact-cta.tsx
 src/components/blocks/contact-form.tsx
 src/components/blocks/currently-strip.tsx

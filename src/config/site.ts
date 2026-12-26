@@ -13,9 +13,9 @@ export const siteConfig = {
   // `updated` makes staleness visible to the owner before it is visible to visitors.
   currently: {
     focus:
-      'Building Accrulith, a deterministic game engine in Go, and ForgeGate, a governed ticket process for AI-written code',
+      'Building Loadline, an open-source dashboard for Claude Code sessions, alongside Accrulith, a deterministic game engine in Go, and ForgeGate, a governed ticket process for AI-written code',
     status: 'Taking a limited number of new engagements',
-    updated: '2026-10-12',
+    updated: '2026-12-26',
   },
   nav: [
     { label: 'Work', href: '/work' },
@@ -25,6 +25,40 @@ export const siteConfig = {
   ],
   // The one primary action, rendered as a button in the header on every page and every width.
   cta: { label: 'Work With Me', href: '/work-with-me' },
+  // Public code worth a visitor's time, listed on /work. Each entry needs a page here that says why
+  // it is built the way it is.
+  openSource: [
+    {
+      name: 'Loadline',
+      language: 'Go',
+      description:
+        'A local dashboard that shows every Claude Code session on a computer in one window: state, context, cost and limits. It is built to keep no record of prompts, responses or code.',
+      source: 'https://github.com/dsj7419/loadline',
+      writeUp: {
+        label: 'How it keeps your work out',
+        href: '/writing/a-dashboard-that-cannot-read-your-work',
+      },
+    },
+    {
+      name: 'ForgeGate',
+      language: 'TypeScript',
+      description:
+        'A governed process for AI-written code: one scoped ticket at a time, checked by a program, reviewed against evidence, and stopped for a human before any commit.',
+      source: 'https://github.com/dsj7419/forge-gate',
+      writeUp: {
+        label: 'How it earns trust',
+        href: '/writing/how-i-let-an-ai-write-code-i-will-ship',
+      },
+    },
+    {
+      name: 'This site',
+      language: 'TypeScript',
+      description:
+        'Next.js and MDX, with the type, test, contrast and audit checks every change has to pass, and the decision records behind them.',
+      source: 'https://github.com/dsj7419/danjohnson.dev',
+      writeUp: { label: 'How I build', href: '/how-i-build' },
+    },
+  ],
   capabilities: [
     {
       title: 'Product Engineering',
