@@ -19,12 +19,26 @@ replacement and update this table in the same commit.
 
 | File                              | Bytes  | SHA-256                                                            |
 | --------------------------------- | ------ | ------------------------------------------------------------------ |
-| `inter-var.woff2`                 | 352240 | `693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3` |
-| `inter-var-italic.woff2`          | 387976 | `e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a` |
-| `source-serif-4-var.woff2`        | 426716 | `f146ee102dddcc5bc7a2cf4af5bcf129832195941b92bd0a512626f390688c1e` |
-| `source-serif-4-var-italic.woff2` | 328372 | `da0aa4649d3a48d10809ee4c55099abe797653abfceda94abd31b2f42a3e0f0f` |
-| `jetbrains-mono-var.woff2`        | 92164  | `a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2` |
+| `inter-var.woff2`                 | 73272  | `5b1f7a8aa8c42b60029d20194dbc0101328e8a9a1d314e744b8d7a783f88f5c1` |
+| `inter-var-italic.woff2`          | 80216  | `55e25984749ab78fd78cf12420599bab9e5d9e8fde676f7711318f815987d2aa` |
+| `source-serif-4-var.woff2`        | 131236 | `a555a2a79222206d1aa7a316c136f2fc10d2f94ac8d6999d2845f77fb26b136b` |
+| `source-serif-4-var-italic.woff2` | 139372 | `49f79f032258e6bc94b6c5e7cadb8484cc8c25d303ad95cb5b2645f31cf2653b` |
+| `jetbrains-mono-var.woff2`        | 32536  | `d06db5c372b96756b6be2882b7075349cd33c0f30874a1a456b19a7fd1dee8c9` |
 
-The upstream release versions and any subsetting applied were not recorded when the files were
-imported (April 2026). When a font is next updated, record the release tag and the subsetting
-command here.
+## Subsetting
+
+The files were cut down on 2026-12-26 from Inter 4.001, Source Serif 4 4.005 and JetBrains Mono
+2.304 to the characters in `unicodes.txt`, which took them from 1.55 MB to 0.44 MB. Weight and
+optical-size axes and the default OpenType features are kept, plus `tnum`, which browsers use to
+line up the numbers of a list. To add characters, edit
+`unicodes.txt`, start again from the upstream files, and run for each one (needs
+`pip install fonttools brotli`):
+
+```sh
+pyftsubset UPSTREAM.woff2 --unicodes-file=unicodes.txt --flavor=woff2 \
+  --layout-features+=tnum --name-IDs=0,1,2,3,4,5,6,13,14 --output-file=NAME.woff2
+```
+
+Add `--obfuscate-names` for the two Source Serif files: their licence reserves the name "Source"
+for unmodified versions. `tests/content/font-coverage.test.ts` fails when a page uses a character
+that is not in the list. `jetbrains-mono-var.woff2` is a single regular weight, not a variable font.

@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
 import { defaultMetadata } from '@/config/seo'
+import { siteConfig } from '@/config/site'
 import { fontBody, fontHeading, fontMono } from '@/lib/fonts'
 
 export const metadata: Metadata = defaultMetadata
@@ -22,6 +23,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`${siteConfig.name}: Writing`}
+          href="/writing/feed.xml"
+        />
       </head>
       <body className="flex min-h-screen flex-col bg-(--color-bg) text-(--color-text) antialiased">
         <a

@@ -15,7 +15,7 @@ import { Stack } from '@/components/primitives/stack'
 import { Text } from '@/components/primitives/text'
 import { getAllCaseStudies, getCaseStudy } from '@/lib/content'
 import { buildContentMetadata } from '@/lib/metadata'
-import { articleJsonLd } from '@/lib/structured-data'
+import { articleJsonLd, breadcrumbJsonLd } from '@/lib/structured-data'
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildContentMetadata({
     title: entry.frontmatter.title,
     description: entry.frontmatter.description,
+    searchTitle: entry.frontmatter.searchTitle,
+    searchDescription: entry.frontmatter.searchDescription,
     path: `/work/${slug}`,
     publishedTime: entry.frontmatter.date,
     modifiedTime: entry.frontmatter.updatedAt,
@@ -70,7 +72,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: JSON.stringify([
             articleJsonLd({
               title: frontmatter.title,
               description: frontmatter.description,
@@ -78,7 +80,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
               url: `/work/${slug}`,
               updatedAt: frontmatter.updatedAt,
             }),
-          ),
+            breadcrumbJsonLd([
+              { name: 'Work', path: '/work' },
+              { name: frontmatter.title, path: `/work/${slug}` },
+            ]),
+          ]),
         }}
       />
       <Section background="alt">

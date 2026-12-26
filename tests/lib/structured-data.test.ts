@@ -1,5 +1,11 @@
 import { siteConfig } from '@/config/site'
-import { articleJsonLd, personJsonLd, websiteJsonLd } from '@/lib/structured-data'
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  personJsonLd,
+  profilePageJsonLd,
+  websiteJsonLd,
+} from '@/lib/structured-data'
 
 describe('websiteJsonLd', () => {
   it('uses the schema.org context', () => {
@@ -42,6 +48,34 @@ describe('personJsonLd', () => {
   })
 })
 
+describe('profilePageJsonLd', () => {
+  it('presents the About page as the profile of that person', () => {
+    const result = profilePageJsonLd()
+    expect(result['@type']).toBe('ProfilePage')
+    expect(result.url).toBe(`${siteConfig.url}/about`)
+    expect(result.mainEntity['@id']).toBe(personJsonLd()['@id'])
+  })
+})
+
+describe('breadcrumbJsonLd', () => {
+  it('numbers the trail from one and makes every address absolute', () => {
+    const result = breadcrumbJsonLd([
+      { name: 'Writing', path: '/writing' },
+      { name: 'Building Reliable Systems', path: '/writing/building-reliable-systems' },
+    ])
+    expect(result['@type']).toBe('BreadcrumbList')
+    expect(result.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Writing', item: `${siteConfig.url}/writing` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Building Reliable Systems',
+        item: `${siteConfig.url}/writing/building-reliable-systems`,
+      },
+    ])
+  })
+})
+
 describe('articleJsonLd', () => {
   const input = {
     title: 'Building Reliable Systems',
@@ -74,12 +108,17 @@ describe('articleJsonLd', () => {
     expect(articleJsonLd(input).url).toBe(`${siteConfig.url}${input.url}`)
   })
 
-  it('includes a Person author block sourced from siteConfig', () => {
+  it('names the author as the same person the About page describes', () => {
     expect(articleJsonLd(input).author).toEqual({
       '@type': 'Person',
+      '@id': personJsonLd()['@id'],
       name: siteConfig.name,
-      url: siteConfig.url,
+      url: `${siteConfig.url}/about`,
     })
+  })
+
+  it('points at the social image generated for the page', () => {
+    expect(articleJsonLd(input).image).toBe(`${siteConfig.url}${input.url}/opengraph-image`)
   })
 
   it('omits dateModified when updatedAt is absent', () => {

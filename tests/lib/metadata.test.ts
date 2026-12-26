@@ -141,3 +141,29 @@ describe('buildContentMetadata', () => {
     expect(twitter['card']).toBe('summary_large_image')
   })
 })
+
+describe('buildContentMetadata search overrides', () => {
+  const input = {
+    title: 'A Long, Expressive Headline That Suits the Page',
+    description: 'A full paragraph written for a person who is already on the page.',
+    path: '/writing/example',
+  }
+
+  it('uses the search title and description in results, and the originals when shared', () => {
+    const result = buildContentMetadata({
+      ...input,
+      searchTitle: 'Plain Words People Search For',
+      searchDescription: 'A short summary.',
+    })
+    expect(result.title).toBe('Plain Words People Search For')
+    expect(result.description).toBe('A short summary.')
+    expect(result.openGraph?.title).toBe(input.title)
+    expect(result.openGraph?.description).toBe(input.description)
+  })
+
+  it('falls back to the originals', () => {
+    const result = buildContentMetadata(input)
+    expect(result.title).toBe(input.title)
+    expect(result.description).toBe(input.description)
+  })
+})

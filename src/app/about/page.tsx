@@ -8,7 +8,7 @@ import { Stack } from '@/components/primitives/stack'
 import { siteConfig } from '@/config/site'
 import { getPage } from '@/lib/content'
 import { buildPageMetadata } from '@/lib/metadata'
-import { personJsonLd } from '@/lib/structured-data'
+import { profilePageJsonLd } from '@/lib/structured-data'
 
 export function generateMetadata(): Metadata {
   const page = getPage('about')
@@ -27,7 +27,7 @@ export default async function AboutPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd()) }}
       />
       <Section>
         <Container width="reading">

@@ -15,7 +15,7 @@ import { Text } from '@/components/primitives/text'
 import { getAllArticles, getArticle } from '@/lib/content'
 import { formatPublishDate } from '@/lib/dates'
 import { buildContentMetadata } from '@/lib/metadata'
-import { articleJsonLd } from '@/lib/structured-data'
+import { articleJsonLd, breadcrumbJsonLd } from '@/lib/structured-data'
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildContentMetadata({
     title: entry.frontmatter.title,
     description: entry.frontmatter.description,
+    searchTitle: entry.frontmatter.searchTitle,
+    searchDescription: entry.frontmatter.searchDescription,
     path: `/writing/${slug}`,
     publishedTime: entry.frontmatter.date,
     modifiedTime: entry.frontmatter.updatedAt,
@@ -65,7 +67,7 @@ export default async function ArticlePage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: JSON.stringify([
             articleJsonLd({
               title: entry.frontmatter.title,
               description: entry.frontmatter.description,
@@ -73,7 +75,11 @@ export default async function ArticlePage({ params }: PageProps) {
               url: `/writing/${slug}`,
               updatedAt: entry.frontmatter.updatedAt,
             }),
-          ),
+            breadcrumbJsonLd([
+              { name: 'Writing', path: '/writing' },
+              { name: entry.frontmatter.title, path: `/writing/${slug}` },
+            ]),
+          ]),
         }}
       />
       <Section>

@@ -31,4 +31,4 @@ The platform needs a visual identity ("Technical Editorial Minimalism") that com
 
 - More upfront work building primitives vs. using a component library
 - Every component must be verified in both light and dark themes
-- Font files add ~1.5MB to the repo (acceptable for self-hosting benefits)
+- Font files add ~0.45MB to the repo after subsetting in December 2026 (~1.5MB before); see `public/fonts/README.md`
