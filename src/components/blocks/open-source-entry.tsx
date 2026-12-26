@@ -27,7 +27,7 @@ export function OpenSourceEntry({
       className={`flex flex-col gap-3 border-t border-(--color-border) pt-5 ${className}`.trim()}
     >
       <p className="font-mono text-xs text-(--color-text-muted)">{language}</p>
-      <Heading level={3} className="text-xl">
+      <Heading level={3} className="font-heading text-xl">
         {name}
       </Heading>
       <p className="text-sm leading-relaxed text-(--color-text-muted)">{description}</p>

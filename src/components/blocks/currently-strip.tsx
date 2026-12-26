@@ -27,7 +27,7 @@ export function CurrentlyStrip({ currently, className = '' }: CurrentlyStripProp
         Currently
       </span>
       <span>
-        {focus}. {status}.
+        {status}. {focus}.
       </span>
       <span className="text-xs text-(--color-text-faint)">
         Updated <time dateTime={updated}>{formatPublishDate(updated)}</time>

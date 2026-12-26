@@ -8,7 +8,6 @@ import { ContactCta } from '@/components/blocks/contact-cta'
 import { MetricStrip } from '@/components/blocks/metric-strip'
 import { StackList } from '@/components/blocks/stack-list'
 import { Container } from '@/components/primitives/container'
-import { Divider } from '@/components/primitives/divider'
 import { Heading } from '@/components/primitives/heading'
 import { Section } from '@/components/primitives/section'
 import { Stack } from '@/components/primitives/stack'
@@ -100,6 +99,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               date={frontmatter.date}
               updatedAt={frontmatter.updatedAt}
               client={frontmatter.client}
+              clientUrl={frontmatter.clientUrl}
               organization={frontmatter.organization}
               duration={frontmatter.duration}
               teamSize={frontmatter.teamSize}
@@ -141,7 +141,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <Container>
           <Stack gap={8}>
             <StackList items={frontmatter.stack} />
-            <Divider />
             <CaseStudyNav previous={previous} next={next} />
           </Stack>
         </Container>

@@ -52,4 +52,23 @@ describe('CaseStudyMeta', () => {
     const { container } = render(<CaseStudyMeta role="Engineer" date="2026-01-01" />)
     expect(container.textContent).not.toContain('undefined')
   })
+
+  it('links the client to their live site when there is one', () => {
+    render(
+      <CaseStudyMeta
+        role="Engineer"
+        date="2026-01-01"
+        client="Acme Corp"
+        clientUrl="https://acme.example"
+      />,
+    )
+    const link = screen.getByRole('link', { name: 'Acme Corp' })
+    expect(link).toHaveAttribute('href', 'https://acme.example')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('leaves the client as plain text without an address', () => {
+    render(<CaseStudyMeta role="Engineer" date="2026-01-01" client="Acme Corp" />)
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
+  })
 })

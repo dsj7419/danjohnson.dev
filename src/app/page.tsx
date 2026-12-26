@@ -48,6 +48,10 @@ export default function HomePage() {
               and performance-critical applications with a focus on long-term architecture,
               security, and real-world usability.
             </Text>
+            <Text className="max-w-(--width-reading)">
+              I work with founders, designers, and small teams: I help decide what should exist,
+              design the system, and build it so you can run it without me.
+            </Text>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button href="/work-with-me#contact">Work with me</Button>
               <Link
@@ -87,6 +91,7 @@ export default function HomePage() {
                     slug={entry.slug}
                     tags={entry.frontmatter.tags}
                     role={entry.frontmatter.role}
+                    client={entry.frontmatter.client}
                   />
                 ))}
               </div>

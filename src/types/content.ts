@@ -19,6 +19,7 @@ export const caseStudyFrontmatterSchema = z.object({
   draft: z.boolean().default(false),
   role: z.string().min(1),
   client: z.string().optional(),
+  clientUrl: z.url().optional(),
   organization: z.string().optional(),
   duration: z.string().optional(),
   teamSize: z.string().optional(),

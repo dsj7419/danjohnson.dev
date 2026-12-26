@@ -4,6 +4,7 @@ description: 'A digital practice platform for a one-person business — content,
 searchTitle: 'Restorative Craft: Booking & Loyalty Platform'
 searchDescription: 'Case study: one platform for a one-person practice, covering content, booking, payments, loyalty and admin, built to run without a developer in the room.'
 date: '2026-04-09'
+updatedAt: '2026-12-26'
 tags:
   - product-engineering
   - whole-business-platform
@@ -15,6 +16,7 @@ featured: true
 draft: false
 role: 'Senior PM / Systems Architect / Developer'
 client: 'Restorative Craft (Adrian Mendoza)'
+clientUrl: 'https://restorativecraft.com'
 stack:
   - TypeScript
   - Next.js 15 (App Router)
@@ -90,7 +92,7 @@ Restorative Craft was treated as a multi-phase program, not a one-off website. E
 
 **Performance and accessibility as design discipline.** Next.js 15 with the App Router. Tailwind. Server components by default. Self-hosted variable fonts. Images optimized through next/image with responsive sizes and modern formats. Accessibility 100, SEO 100, CLS 0 — verified in production audits, not aspirational targets.
 
-**Integration integrity.** External services treated as first-class citizens with explicit contracts. Webhooks validated against shared secrets. Discount codes generated with cryptographically secure randomness. Drizzle migrations managing schema changes. Magic-link tokens signed, short-lived, and never stored in the URL.
+**Integration integrity.** External services treated as first-class citizens with explicit contracts. Webhooks validated against shared secrets. Discount codes generated with cryptographically secure randomness. Drizzle migrations managing schema changes. Magic-link tokens signed, short-lived, and exchanged for an httpOnly session cookie when the link is opened.
 
 **Handoff readiness as a deliverable.** Every phase shipped with a user guide, an admin SOP, and an environment-variable template. The Neon database is set up so it can be transferred to Adrian's own account at handoff without disrupting live data. None of this work shows up in a feature list, but it is what separates a system Adrian inherits from a system he depends on.
 
@@ -211,7 +213,7 @@ Several parts of this build required careful thought.
 
 **Five external services as one coherent system.** Sanity, Acuity, Mailgun, Neon, and Stripe (via Acuity) had to act like one platform from the user's perspective. The interesting work wasn't wiring up each integration. It was making sure no single integration could fail in a way that silently corrupted the others. That meant explicit contracts at every boundary: shared-secret webhook validation, idempotency keys, signed magic-link tokens, environment-variable hygiene, schema migrations managed via Drizzle.
 
-**The loyalty-engine deduplication call.** When the loyalty engine started awarding points on completed appointments, the obvious risk was double-counting. Acuity will fire the same appointment-completed webhook twice if it doesn't get a clean acknowledgment, and a naive implementation would silently award points twice — quietly inflating tier progression for any client whose webhook happened to retry. The fix was to make the synced-appointments table the deduplication boundary itself: store the canonical Acuity appointment ID alongside a content hash of the payload, and reject any incoming webhook whose ID-and-hash combination already existed. The points-awarding function then keys off the synced-appointments row, not the raw webhook event. The same pattern protects against any future webhook provider that doesn't guarantee exactly-once delivery — which is most of them.
+**The loyalty-engine deduplication call.** When the loyalty engine started awarding points on completed appointments, the obvious risk was double-counting. Acuity retries a webhook when it doesn't get a clean acknowledgment, and a naive implementation would silently award points twice — quietly inflating tier progression for any client whose webhook happened to retry. The fix was to make the synced-appointments table the deduplication boundary itself: store the canonical Acuity appointment ID alongside a content hash of the payload, and reject any incoming webhook whose ID-and-hash combination already existed. The points-awarding function then keys off the synced-appointments row, not the raw webhook event. The same pattern protects against any future webhook provider that doesn't guarantee exactly-once delivery — which is most of them.
 
 <Callout variant="insight">
   Webhook retries become a no-op instead of a silent corruption vector — by

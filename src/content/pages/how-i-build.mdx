@@ -13,7 +13,7 @@ Frameworks come second. Architecture decides which framework is appropriate for 
 
 ## Test-Driven Development
 
-I write tests before production code. Every function, every component, every feature starts as a failing test that describes the desired behavior, and the implementation is the minimum code that makes the test pass.
+Tests come before production code. Logic, request handlers, and anything with real branching start as a failing test that describes the desired behavior, whether I write it or an agent does under my review, and the implementation is the minimum code that makes the test pass.
 
 This is not a preference. It is a discipline. Tests that come first shape the design of the code — they force clear interfaces, they catch over-abstraction early, and they leave behind an executable specification as a byproduct. The test suite for this site lives in `/tests/` mirroring `src/`, and it runs in CI on every push.
 
@@ -27,7 +27,7 @@ The discipline is the same as with any other tool: know when to trust it, know w
 
 When AI shows up inside the products I build, it gets the same rigor as the rest of the system: cost control, failure handling, clear evaluation criteria, and honest scoping of what it can and cannot do. A product with AI in it is still a product. The AI does not get a pass on correctness, latency, or cost.
 
-In the [Project Chimera case study](/work/chimera), that meant five providers integrated, two verification gates, hard cost gates per stage, and a stored evidence graph that survives every queue boundary — the trust layer is the actual product, not the model. The principles behind that approach are unpacked at length in [Using AI in Real Products, Not Just Demos](/writing/using-ai-in-real-products).
+In the [Project Chimera case study](/work/chimera), that meant five AI services integrated, two verification gates, cost controls set stage by stage with hard stops where a provider allows them, and a stored evidence graph that survives every queue boundary — the trust layer is the actual product, not the model. The principles behind that approach are unpacked at length in [Using AI in Real Products, Not Just Demos](/writing/using-ai-in-real-products).
 
 ## Security as a Design Principle
 

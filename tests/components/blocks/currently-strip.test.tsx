@@ -26,4 +26,11 @@ describe('CurrentlyStrip', () => {
     render(<CurrentlyStrip currently={currently} />)
     expect(screen.getByRole('note', { name: /currently/i })).toBeInTheDocument()
   })
+
+  it('leads with availability, which is what a visitor needs first', () => {
+    render(<CurrentlyStrip currently={currently} />)
+    expect(screen.getByRole('note')).toHaveTextContent(
+      /Taking a limited number of new engagements\. Accrulith/,
+    )
+  })
 })

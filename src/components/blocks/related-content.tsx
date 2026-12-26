@@ -27,7 +27,7 @@ export function RelatedContent({ items, className = '' }: RelatedContentProps) {
       <ul className="space-y-2">
         {items.map((item) => (
           <li key={item.path} className="flex items-baseline gap-2">
-            <span className="rounded bg-(--color-bg-alt) px-1.5 py-0.5 font-mono text-xs text-(--color-text-faint)">
+            <span className="shrink-0 whitespace-nowrap rounded bg-(--color-bg-alt) px-1.5 py-0.5 font-mono text-xs text-(--color-text-faint)">
               {typeLabels[item.type]}
             </span>
             <Link
