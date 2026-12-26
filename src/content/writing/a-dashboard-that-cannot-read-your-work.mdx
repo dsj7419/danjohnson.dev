@@ -1,6 +1,6 @@
 ---
 title: 'A Dashboard That Is Not Allowed to Read Your Work'
-description: 'Loadline watches every Claude Code session on my computer and is not allowed to show me a single prompt. What keeps that promise is a Go struct and a test that fails when its list of fields changes. This is how it holds, the exception it needed, and the gap that checking it turned up.'
+description: 'Loadline watches every Claude Code session on my computer and is not allowed to show me a single prompt. What keeps that promise is a Go struct and a test that fails when its list of fields changes. This is how it holds, the exception it needed, and the gap that writing about it exposed.'
 date: '2026-12-26'
 tags:
   - privacy
@@ -24,7 +24,7 @@ There is a dashboard on my computer that watches every Claude Code session I run
 
 It is called [Loadline](https://github.com/dsj7419/loadline). It puts every session in one browser window: which account it uses, which model, how full its context is, what it has cost, and whether it is waiting on me. It is a single Go binary, it listens only on the local machine, and the source is public.
 
-A tool that watches coding sessions sits next to everything in them: client code, a credential pasted in a hurry, the half-formed question nobody would put in an email. "We never store your content" is an easy sentence to put in a README, and mine has a version of it. This is about what makes the sentence true, the one time I had to change it, and a gap that checking this article turned up.
+A tool that watches coding sessions sits next to everything in them: client code, a credential pasted in a hurry, the half-formed question nobody would put in an email. "We never store your content" is an easy sentence to put in a README, and mine has a version of it. This is about what makes the sentence true, the exception I had to make to it, and what it took to close a gap that checking this article turned up.
 
 ## What a hook is handed
 
@@ -164,22 +164,35 @@ The log has a test of its own. It sends a prompt whose short form contains a mar
 
 The server checks what it can. A short form on any event other than a permission request is dropped, and so is one that is too long or contains a character that could hide or reorder what it says. What the server cannot do is tell a program's name from a secret that looks like one. That judgment is made once, in the hook, while the whole command is still there to judge.
 
-## The part that still gets through
+## The part that still got through
 
 Hooks are one way in. The status line is another. It has a struct of its own, and one of the fields on it is the session's name. Names also arrive when Loadline asks Claude Code for its list of sessions.
 
-A name looks harmless. But if you don't give a session one, Claude Code does, and [its documentation](https://code.claude.com/docs/en/sessions) says how: the title is "a short summary of your first prompt." Loadline shows that title on the dashboard and keeps it in its history on disk. The prompt never crosses the boundary. A one-line description of it does, by another door.
+A name looks harmless. But if you don't give a session one, Claude Code does, and [its documentation](https://code.claude.com/docs/en/sessions) says how: the title is "a short summary of your first prompt." Loadline showed that title on the dashboard and kept it in its history on disk. The hook still dropped the prompt. A one-line version of it crossed the boundary anyway, by another door.
 
-Nothing malfunctioned. The struct kept the field it was told to keep, and Loadline's security policy lists session names among the things it holds. What the policy does not say is what a session name can contain. A list of allowed fields settles _which_ fields get in. Somebody still has to ask what each one can be made to say, and the type cannot ask it for you.
+Nothing had malfunctioned. The struct kept the field it was told to keep, and Loadline's security policy listed session names among the things it holds. What the policy did not say was what a session name can contain. A list of allowed fields settles _which_ fields get in. Somebody still has to ask what each one can be made to say, and the type cannot ask it for you.
 
-As of this writing that is how it works. If it matters to you, start your sessions with `--name`, and Claude Code uses your name in place of its summary.
+## Deleted is not the same as gone
 
-<Callout variant="warning" title="What else the boundary does not cover">
-  Loadline also knows your project folders, models, costs and account emails,
-  and it keeps a history on your disk. A folder named after an unannounced
-  client says something by itself. So does a file name, for as long as its
-  prompt is waiting.
+Checking this article is what got the question asked, and the answer [changed the program](https://github.com/dsj7419/loadline/pull/216) the same day. Loadline now holds a session's name in memory and never writes it to disk, as it already did with the short form. The name still appears on the dashboard and, if you turn them on, in desktop notifications. The change covers every name, because Loadline is not told which ones you typed and which ones Claude Code wrote.
+
+That left the names already sitting in people's histories. The first version of the change dropped the column that held them, and its tests passed. A check with two hundred sessions, some renamed and some cleaned up, then found old names still lying in the file.
+
+SQLite does not normally erase what you delete. It marks the space as free, and the old text stays until something else needs the room. With a single session in the file, dropping the column happens to wipe the name, so a small test sees nothing wrong. With two hundred, most of the old names survive it. So the upgrade also rebuilds the whole file and empties the log that SQLite keeps beside it. If that cannot finish, on a full disk for example, Loadline says so in its own log and tries again at the next start.
+
+The test for this has the same shape as the one for the log. It writes a history the way the old version did, with a marker as the session's name, and first proves that the marker is in the file. Then it upgrades, and searches every byte of the database and the files beside it.
+
+<Callout variant="note" title="Where this stands on December 26, 2026">
+  The change is on Loadline's main branch and not in a release yet. v0.1.1, the
+  current release, still writes session names to its history. Until the next
+  one, start your sessions with `--name`, and Claude Code uses your name in
+  place of its summary. The dashboard shows names either way, so the habit is
+  worth keeping if you share your screen.
 </Callout>
+
+## What the boundary does not cover
+
+Loadline also knows your project folders, models, costs and account emails, and it keeps a history on your disk. A folder named after an unannounced client says something by itself. So does a file name, for as long as its prompt is waiting.
 
 Telemetry comes in by a route of its own. Claude Code sends its usage events straight to Loadline's server, so there the boundary sits in the server's decoder, which reads the attributes it names (model, tokens, cost, duration and a few identifiers) and ignores the rest. Loadline's installer never turns on Claude Code's content logging. If you have turned it on yourself, that text reaches the server's memory and goes no further.
 
@@ -190,6 +203,8 @@ And none of this defends against another program running as you. That program ca
 Nothing here needs Go, or Claude Code. It applies to anything that sits beside other people's work: a support tool, an analytics pipeline, an error reporter, an integration that receives a whole record to read one field.
 
 Name what you keep, as a type, at the first point the data enters. Make changing that list a decision somebody has to write down. For every field on it, ask what it could be made to say, including by the system that fills it in. When the exception comes — and it will — derive the smallest thing that answers the question, derive it before the data travels, and let every doubtful case come out empty.
+
+And when you find you have kept something you should not have, deleting it is only half of the fix. Go and look for it in the bytes.
 
 The privacy page can then describe what the code already does, instead of promising what people will remember to do. If your product sits next to data it has no business keeping, drawing that line and making it hold is work I like doing, and [Work With Me](/work-with-me) is where to start.
 
