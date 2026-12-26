@@ -91,4 +91,13 @@ describe('DiagramWrapper', () => {
     const figcaption = container.querySelector('figcaption')
     expect(figcaption?.className).toContain('border-t')
   })
+
+  it('lets keyboard users scroll a drawing that is wider than the screen', () => {
+    render(
+      <DiagramWrapper title="Command path">
+        <svg />
+      </DiagramWrapper>,
+    )
+    expect(screen.getByRole('region', { name: 'Command path' })).toHaveAttribute('tabindex', '0')
+  })
 })

@@ -119,7 +119,7 @@ Four principles.
 The engine is two concentric rings, and the boundary between them is mechanical. Dependencies point inward. The protected core never imports the shell.
 
 <DiagramWrapper title="Command path, ack after commit" caption="One command's path through the engine. The transport decodes and caps the frame; the protocol layer binds errors to a stable taxonomy; the per-player actor serializes commands, checks for duplicates, and calls the pure kernel; the committer writes three rows in one SQLite transaction. The acknowledgement is the last arrow, and it does not exist until the transaction has committed. Green: deterministic core. Orange: network edge. Gray: persistence.">
-  <svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="accr-title accr-desc" className="w-full max-w-2xl text-(--color-text)">
+  <svg viewBox="0 0 800 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="accr-title accr-desc" className="w-full max-w-2xl text-(--color-text)">
     <title id="accr-title">Accrulith command path with acknowledgement after commit</title>
     <desc id="accr-desc">A client sends a command to the transport, which passes it to the protocol codec, then to a per-player actor. The actor checks a cache and a durable idempotency read, calls the pure kernel, and hands the result to a committer that writes snapshot, event and idempotency rows in one SQLite transaction. Only after the commit does an acknowledgement return along the same path to the client.</desc>
     <defs>
@@ -130,44 +130,45 @@ The engine is two concentric rings, and the boundary between them is mechanical.
 
     <rect x="20" y="60" width="120" height="56" rx="6" fill="rgb(99 102 241 / 0.1)" stroke="rgb(99 102 241 / 0.6)" strokeWidth="1.5" />
     <text x="80" y="84" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">client</text>
-    <text x="80" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" fontFamily="ui-monospace, monospace">UUIDv7 command id</text>
+    <text x="80" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" className="font-mono">UUIDv7 command id</text>
 
-    <rect x="180" y="60" width="130" height="56" rx="6" fill="rgb(249 115 22 / 0.08)" stroke="rgb(249 115 22 / 0.6)" strokeWidth="1.5" />
+    <rect x="175" y="60" width="140" height="56" rx="6" fill="rgb(249 115 22 / 0.08)" stroke="rgb(249 115 22 / 0.6)" strokeWidth="1.5" />
     <text x="245" y="84" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">transport</text>
-    <text x="245" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" fontFamily="ui-monospace, monospace">64 KiB · depth 32 caps</text>
+    <text x="245" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" className="font-mono">64 KiB · depth 32 caps</text>
 
     <rect x="350" y="60" width="130" height="56" rx="6" fill="rgb(249 115 22 / 0.08)" stroke="rgb(249 115 22 / 0.6)" strokeWidth="1.5" />
     <text x="415" y="84" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">protocol</text>
-    <text x="415" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" fontFamily="ui-monospace, monospace">20 typed error codes</text>
+    <text x="415" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" className="font-mono">20 typed error codes</text>
 
-    <rect x="520" y="60" width="130" height="56" rx="6" fill="rgb(249 115 22 / 0.08)" stroke="rgb(249 115 22 / 0.6)" strokeWidth="1.5" />
-    <text x="585" y="84" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">actor</text>
-    <text x="585" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" fontFamily="ui-monospace, monospace">one per player · queue 128</text>
+    <rect x="520" y="60" width="170" height="56" rx="6" fill="rgb(249 115 22 / 0.08)" stroke="rgb(249 115 22 / 0.6)" strokeWidth="1.5" />
+    <text x="605" y="84" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">actor</text>
+    <text x="605" y="101" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" className="font-mono">one per player · queue 128</text>
 
-    <line x1="140" y1="88" x2="178" y2="88" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
-    <line x1="310" y1="88" x2="348" y2="88" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
+    <line x1="140" y1="88" x2="173" y2="88" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
+    <line x1="315" y1="88" x2="348" y2="88" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
     <line x1="480" y1="88" x2="518" y2="88" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
 
-    <rect x="520" y="150" width="260" height="60" rx="6" fill="rgb(107 114 128 / 0.08)" stroke="rgb(107 114 128 / 0.5)" strokeWidth="1.5" strokeDasharray="4 3" />
-    <text x="650" y="172" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">phase 1: is this a duplicate?</text>
-    <text x="650" y="192" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" fontFamily="ui-monospace, monospace">per-actor LRU → durable read → replay or conflict</text>
-    <line x1="585" y1="116" x2="585" y2="148" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
+    <rect x="476" y="150" width="316" height="60" rx="6" fill="rgb(107 114 128 / 0.08)" stroke="rgb(107 114 128 / 0.5)" strokeWidth="1.5" strokeDasharray="4 3" />
+    <text x="634" y="172" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">phase 1: is this a duplicate?</text>
+    <text x="634" y="192" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" className="font-mono">per-actor LRU → durable read → replay or conflict</text>
+    <line x1="605" y1="116" x2="605" y2="148" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
 
-    <rect x="520" y="240" width="260" height="60" rx="6" fill="rgb(16 185 129 / 0.12)" stroke="rgb(16 185 129 / 0.7)" strokeWidth="1.5" />
-    <text x="650" y="262" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">kernel.ApplyCommand</text>
-    <text x="650" y="282" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" fontFamily="ui-monospace, monospace">pure · integer-only · ledger is the only money path</text>
-    <line x1="650" y1="210" x2="650" y2="238" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
-    <text x="700" y="229" fill="currentColor" fontSize="10" opacity="0.6" fontFamily="ui-monospace, monospace">miss</text>
+    <rect x="476" y="240" width="316" height="60" rx="6" fill="rgb(16 185 129 / 0.12)" stroke="rgb(16 185 129 / 0.7)" strokeWidth="1.5" />
+    <text x="634" y="262" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">kernel.ApplyCommand</text>
+    <text x="634" y="282" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.65" className="font-mono">pure · integer-only · ledger is the only money path</text>
+    <line x1="634" y1="210" x2="634" y2="238" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
+    <text x="646" y="229" fill="currentColor" fontSize="10" opacity="0.6" className="font-mono">miss</text>
 
-    <rect x="200" y="330" width="580" height="86" rx="6" fill="rgb(107 114 128 / 0.1)" stroke="rgb(107 114 128 / 0.6)" strokeWidth="1.5" />
-    <text x="490" y="354" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">committer · one SQLite transaction</text>
-    <text x="490" y="374" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7" fontFamily="ui-monospace, monospace">1 snapshot (compare-and-swap on revision) → 2 event-journal row → 3 idempotency row, key (player, command)</text>
-    <text x="490" y="396" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7" fontFamily="ui-monospace, monospace">phase 2: a duplicate key rolls all three back, re-reads, replays or conflicts</text>
-    <line x1="650" y1="300" x2="650" y2="328" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
+    <rect x="200" y="330" width="592" height="106" rx="6" fill="rgb(107 114 128 / 0.1)" stroke="rgb(107 114 128 / 0.6)" strokeWidth="1.5" />
+    <text x="496" y="354" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="600">committer · one SQLite transaction</text>
+    <text x="496" y="376" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7" className="font-mono">1 snapshot (compare-and-swap on revision) → 2 event-journal row</text>
+    <text x="496" y="392" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7" className="font-mono">→ 3 idempotency row, key (player, command)</text>
+    <text x="496" y="416" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7" className="font-mono">phase 2: a duplicate key rolls all three back, re-reads, replays or conflicts</text>
+    <line x1="634" y1="300" x2="634" y2="328" stroke="currentColor" strokeWidth="1.2" opacity="0.5" markerEnd="url(#accr-arrow)" />
 
     <path d="M 200 373 L 80 373 L 80 118" fill="none" stroke="rgb(16 185 129 / 0.9)" strokeWidth="1.8" markerEnd="url(#accr-arrow)" />
     <text x="92" y="250" fill="currentColor" fontSize="11" fontWeight="600" opacity="0.85">ack, only after commit</text>
-    <text x="92" y="266" fill="currentColor" fontSize="10" opacity="0.6" fontFamily="ui-monospace, monospace">crash here = safe; resend replays</text>
+    <text x="92" y="266" fill="currentColor" fontSize="10" opacity="0.6" className="font-mono">crash here = safe; resend replays</text>
 
   </svg>
 </DiagramWrapper>

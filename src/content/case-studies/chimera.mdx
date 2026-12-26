@@ -112,6 +112,8 @@ The boundary that matters most is the one between the _runtime path_ and the _co
   <svg
     viewBox="0 0 920 500"
     xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Runtime architecture, described in the caption below"
     className="w-full max-w-3xl text-(--color-text)"
   >
     <defs>
@@ -123,64 +125,64 @@ The boundary that matters most is the one between the _runtime path_ and the _co
     {/* User — frontend (blue) */}
     <rect x="20" y="40" width="120" height="60" rx="8" fill="rgb(99 102 241 / 0.1)" stroke="rgb(99 102 241 / 0.6)" strokeWidth="1.5" />
     <text x="80" y="68" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="600">User</text>
-    <text x="80" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">editor</text>
+    <text x="80" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">editor</text>
 
     <line x1="140" y1="70" x2="170" y2="70" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#diagram-arrow-chimera)" />
 
     {/* Web App — frontend (blue) */}
     <rect x="170" y="40" width="190" height="60" rx="8" fill="rgb(99 102 241 / 0.1)" stroke="rgb(99 102 241 / 0.6)" strokeWidth="1.5" />
     <text x="265" y="68" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="600">Web App</text>
-    <text x="265" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">Next.js + tRPC on Vercel</text>
+    <text x="265" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">Next.js + tRPC on Vercel</text>
 
     <line x1="360" y1="70" x2="390" y2="70" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#diagram-arrow-chimera)" />
 
     {/* Queue — storage (gray) */}
     <rect x="390" y="40" width="160" height="60" rx="8" fill="rgb(107 114 128 / 0.1)" stroke="rgb(107 114 128 / 0.6)" strokeWidth="1.5" />
     <text x="470" y="68" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="600">Queue</text>
-    <text x="470" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">BullMQ + Upstash</text>
+    <text x="470" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">BullMQ + Upstash</text>
 
     <line x1="550" y1="70" x2="580" y2="70" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#diagram-arrow-chimera)" />
 
     {/* Worker Runtime — backend (green) */}
     <rect x="580" y="40" width="190" height="60" rx="8" fill="rgb(16 185 129 / 0.1)" stroke="rgb(16 185 129 / 0.6)" strokeWidth="1.5" />
     <text x="675" y="68" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="600">Worker Runtime</text>
-    <text x="675" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">Railway, long-lived</text>
+    <text x="675" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">Railway, long-lived</text>
 
     <line x1="770" y1="70" x2="800" y2="70" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#diagram-arrow-chimera)" />
 
     {/* Provider Boundary — AI/LLM (purple) */}
     <rect x="800" y="40" width="110" height="60" rx="8" fill="rgb(168 85 247 / 0.1)" stroke="rgb(168 85 247 / 0.6)" strokeWidth="1.5" />
     <text x="855" y="68" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="600">Providers</text>
-    <text x="855" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">5 integrated</text>
+    <text x="855" y="86" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">5 integrated</text>
 
     {/* Web App → Core Data (down) */}
     <line x1="265" y1="100" x2="265" y2="200" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#diagram-arrow-chimera)" />
-    <text x="278" y="155" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">create run</text>
+    <text x="278" y="155" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">create run</text>
 
     {/* Worker → Core Data (down) */}
     <line x1="675" y1="100" x2="675" y2="200" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#diagram-arrow-chimera)" />
-    <text x="688" y="155" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">persist</text>
+    <text x="688" y="155" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">persist</text>
 
     {/* Core Data + Provenance Store — storage (gray) */}
     <rect x="170" y="200" width="600" height="100" rx="8" fill="rgb(107 114 128 / 0.1)" stroke="rgb(107 114 128 / 0.6)" strokeWidth="1.5" />
     <text x="470" y="228" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="600">Core Data + Provenance Store</text>
-    <text x="470" y="246" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">Neon Postgres + Prisma</text>
+    <text x="470" y="246" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">Neon Postgres + Prisma</text>
 
-    <text x="200" y="278" fill="currentColor" fontSize="12" opacity="0.7" fontFamily="ui-monospace, monospace">AgentRun</text>
-    <text x="285" y="278" fill="currentColor" fontSize="12" opacity="0.7" fontFamily="ui-monospace, monospace">SourceDocument</text>
-    <text x="410" y="278" fill="currentColor" fontSize="12" opacity="0.7" fontFamily="ui-monospace, monospace">ContentBrief</text>
-    <text x="520" y="278" fill="currentColor" fontSize="12" opacity="0.7" fontFamily="ui-monospace, monospace">Citation</text>
-    <text x="600" y="278" fill="currentColor" fontSize="12" opacity="0.7" fontFamily="ui-monospace, monospace">VerifyResult</text>
+    <text x="200" y="278" fill="currentColor" fontSize="12" opacity="0.7" className="font-mono">AgentRun</text>
+    <text x="285" y="278" fill="currentColor" fontSize="12" opacity="0.7" className="font-mono">SourceDocument</text>
+    <text x="410" y="278" fill="currentColor" fontSize="12" opacity="0.7" className="font-mono">ContentBrief</text>
+    <text x="520" y="278" fill="currentColor" fontSize="12" opacity="0.7" className="font-mono">Citation</text>
+    <text x="600" y="278" fill="currentColor" fontSize="12" opacity="0.7" className="font-mono">VerifyResult</text>
 
     {/* Core Data → Public Trust Surface (down) */}
     <line x1="470" y1="300" x2="470" y2="370" stroke="currentColor" strokeWidth="1.5" opacity="0.5" markerEnd="url(#diagram-arrow-chimera)" />
-    <text x="483" y="340" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">read</text>
+    <text x="483" y="340" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">read</text>
 
     {/* Public Trust Surface — frontend (blue) */}
     <rect x="240" y="370" width="460" height="90" rx="8" fill="rgb(99 102 241 / 0.1)" stroke="rgb(99 102 241 / 0.6)" strokeWidth="1.5" />
     <text x="470" y="400" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="600">Public Trust Surface</text>
-    <text x="470" y="420" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">/provenance · /badge · /api/provenance</text>
-    <text x="470" y="440" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" fontFamily="ui-monospace, monospace">opaque IDs · anti-leak</text>
+    <text x="470" y="420" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">/provenance · /badge · /api/provenance</text>
+    <text x="470" y="440" textAnchor="middle" fill="currentColor" fontSize="11" opacity="0.6" className="font-mono">opaque IDs · anti-leak</text>
 
   </svg>
 </DiagramWrapper>
