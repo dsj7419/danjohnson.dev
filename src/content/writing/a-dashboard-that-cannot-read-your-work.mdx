@@ -16,7 +16,6 @@ related:
   - '/work/accrulith'
 ---
 
-import { Callout } from '@/components/blocks/callout'
 import { DiagramWrapper } from '@/components/blocks/diagram-wrapper'
 import { RelatedContent } from '@/components/blocks/related-content'
 
@@ -81,7 +80,7 @@ A session that needed me said "permission prompt", and nothing more. When I answ
 
 What tells two prompts apart is what they are about. `Edit …/src/main.go` is plainly not `Bash git …`. But that lives in the tool's input, which also holds the contents of the file and the whole command line. It was exactly what the boundary existed to keep out.
 
-The change landed a month after the issue. The hook now works out a short form of what the prompt is about, inside its own process, and drops the input as it did before. It is on the main branch and not in a release yet; v0.1.1, the current one, keeps the ten fields and nothing more.
+The change landed a month after the issue. The hook now works out a short form of what the prompt is about, inside its own process, and drops the input as it did before.
 
 | Tool                                  | What its input holds                    | Short form sent with the tool's name            |
 | ------------------------------------- | --------------------------------------- | ----------------------------------------------- |
@@ -174,7 +173,7 @@ Nothing had malfunctioned. The struct kept the field it was told to keep, and Lo
 
 ## Deleted is not the same as gone
 
-Checking this article is what got the question asked, and the answer [changed the program](https://github.com/dsj7419/loadline/pull/216) the same day. Loadline now holds a session's name in memory and never writes it to disk, as it already did with the short form. The name still appears on the dashboard and, if you turn them on, in desktop notifications. The change covers every name, because Loadline is not told which ones you typed and which ones Claude Code wrote.
+Checking this article is what got the question asked, and the answer [changed the program](https://github.com/dsj7419/loadline/pull/216) the same day. Loadline now holds a session's name in memory and never writes it to disk, as it already did with the short form. The change covers every name, because Loadline is not told which ones you typed and which ones Claude Code wrote. The name still appears on the dashboard and, if you turn them on, in desktop notifications. If you would rather not see a summary of your prompt there either, start the session with `--name`, and Claude Code uses your words instead.
 
 That left the names already sitting in people's histories. The first version of the change dropped the column that held them, and its test passed. That test had one session in it, whose name had never changed.
 
@@ -185,14 +184,6 @@ SQLite does not normally erase what you delete. It marks the space as free, and 
 The first version had even turned on `secure_delete`, SQLite's setting for overwriting what it deletes. It made no difference. The setting covers what is deleted while it is on, and the names left behind had been replaced or deleted long before, by a version that never turned it on. So the upgrade also rebuilds the whole file and empties the log that SQLite keeps beside it. If that cannot finish, on a full disk for example, Loadline says so in its own log and tries again at the next start.
 
 The test for this has the same shape as the one for the log. It writes a history the way the old version did, with a marker as the session's name, and first proves that the marker is in the file. Then it upgrades, and searches every byte of the database and the files beside it. It now does that for four histories: one session left alone, many renamed, many cleaned up, and one deleted among others. Proving that something was there before and is gone after makes a good test, but it only answers for the file you thought of.
-
-<Callout variant="note" title="Where this stands on December 26, 2026">
-  The change is on Loadline's main branch and not in a release yet. v0.1.1, the
-  current release, still writes session names to its history. Until the next
-  one, start your sessions with `--name`, and Claude Code uses your name in
-  place of its summary. The dashboard shows names either way, so the habit is
-  worth keeping if you share your screen.
-</Callout>
 
 ## What the boundary does not cover
 
@@ -210,11 +201,15 @@ Name what you keep, as a type, at the first point the data enters. Make changing
 
 And when you find you have kept something you should not have, deleting it is only half of the fix. Go and look for it in the bytes, in a file as old and untidy as the ones your users have.
 
-The privacy page can then describe what the code already does, instead of promising what people will remember to do. If your product sits next to data it has no business keeping, drawing that line and making it hold is work I like doing, and [Work With Me](/work-with-me) is where to start.
+The privacy page can then describe what the code already does, instead of promising what people will remember to do.
+
+Loadline still watches every session on my computer and tells me which one needs me. It keeps a little less about what I was doing there than it did before this article was written, which is the right direction for a tool like that to move.
+
+If your product sits next to data it has no business keeping, drawing that line and making it hold is work I like doing, and [Work With Me](/work-with-me) is where to start.
 
 ### References
 
-- Loadline, [source and README](https://github.com/dsj7419/loadline). The struct is in `internal/protocol/hook.go` and the short form in `internal/protocol/target.go`.
+- Loadline, [source and README](https://github.com/dsj7419/loadline). The struct is in `internal/protocol/hook.go` and the short form in `internal/protocol/target.go`. The article describes the source as of December 26, 2026. Versions 0.1.0 and 0.1.1 have neither the short form nor the change to session names.
 - Claude Code documentation: the [hooks reference](https://code.claude.com/docs/en/hooks), for what each event passes to a hook, and [sessions](https://code.claude.com/docs/en/sessions), for how an unnamed session gets its title.
 
 <RelatedContent
